@@ -94,7 +94,9 @@ class t8Sim extends traditionalTheoryClass<theory> {
   dx: number;
   dy: number;
   dz: number;
+  msTimediffTimer: number;
   msTimer: number;
+  solarswapLongPoint: number;
   singleMSPoint: number;
 
   getBuyingConditions(): conditionFunction[] {
@@ -199,7 +201,11 @@ class t8Sim extends traditionalTheoryClass<theory> {
       T8noC35dCoast: noC35dStrat,
       T8PlayCoast: playCoastStrat,
       T8PlaySolarswap: playSolarswapStrat,
-      T8PlaySolarswapCoast: playSolarswapCoastStrat
+      T8PlaySolarswapCoast: playSolarswapCoastStrat,
+      T8SolarswapLong: idleStrat,
+      T8SolarswapLongCoast: idleCoastStrat,
+      T8PlaySolarswapLong: playSolarswapStrat,
+      T8PlaySolarswapLongCoast: playSolarswapCoastStrat
     };
     return toCallables(conditions[this.strat]);
   }
@@ -228,7 +234,9 @@ class t8Sim extends traditionalTheoryClass<theory> {
       case "T8noC35d": return [2, 0];
       case "T8PlayCoast": return milestoneCount < 4 ? [0, 3] : [2, 0, 3, 1];
       case "T8PlaySolarswap":
-      case "T8PlaySolarswapCoast": return milestoneCount < 4 ? [0, 3] : [0, 2, 3, 1];
+      case "T8PlaySolarswapCoast":
+      case "T8PlaySolarswapLong":
+      case "T8PlaySolarswapLongCoast": return milestoneCount < 4 ? [0, 3] : [0, 2, 3, 1];
     }
 
     if (milestoneCount < 3) return [0];
@@ -308,7 +316,9 @@ class t8Sim extends traditionalTheoryClass<theory> {
       new Variable({ currency: this.rho, name: "c4", cost: new ExponentialCost(1e2, 1.15 * Math.log2(5), true), valueScaling: new ExponentialValue(5) }),
       new Variable({ currency: this.rho, name: "c5", cost: new ExponentialCost(1e2, 1.15 * Math.log2(7), true), valueScaling: new ExponentialValue(7) }),
     ];
+    this.msTimediffTimer = 0;
     this.msTimer = 0;
+    this.solarswapLongPoint = this.strat.includes("SolarswapLong") ? parseInt(this.stratSpecificInputs.solarswapLongPoint ?? "0") : 0;
     this.singleMSPoint = singleMSPoint;
     this.updateMilestones();
   }
@@ -325,6 +335,9 @@ class t8Sim extends traditionalTheoryClass<theory> {
       this.pubTableCollector.collectData(this);
     }
     let stratExtra = "";
+    if (this.strat.includes("Timediff")) {
+      stratExtra += ` ${this.solarswapLongPoint}s`;
+    }
     if (this.strat.includes("SingleMS")) {
       stratExtra += ` ${logToExp(this.singleMSPoint,2)}`;
     }
@@ -370,11 +383,13 @@ class t8Sim extends traditionalTheoryClass<theory> {
 
     this.dn();
 
+    this.msTimediffTimer += this.dt;
     this.msTimer++;
-    if (this.msTimer === 335 && this.strat.includes("Solarswap")) {
+    if (this.msTimer >= 335 && this.strat.includes("Solarswap") && (!this.strat.includes("SolarswapLong") || this.msTimediffTimer >= this.solarswapLongPoint)) {
       this.x = this.defaultStates[this.milestones[0]][0];
       this.y = this.defaultStates[this.milestones[0]][1];
       this.z = this.defaultStates[this.milestones[0]][2];
+      this.msTimediffTimer = 0;
       this.msTimer = 0;
     }
 
@@ -400,7 +415,9 @@ class t8Sim extends traditionalTheoryClass<theory> {
     this.dx = other.dx;
     this.dy = other.dy;
     this.dz = other.dz;
+    this.msTimediffTimer = other.msTimediffTimer;
     this.msTimer = other.msTimer;
+    this.solarswapLongPoint = other.solarswapLongPoint;
     this.singleMSPoint = other.singleMSPoint;
   }
   copy() {
