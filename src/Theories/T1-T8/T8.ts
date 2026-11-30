@@ -383,9 +383,9 @@ class t8Sim extends traditionalTheoryClass<theory> {
 
     this.dn();
 
-    this.msTimediffTimer++;
+    this.msTimediffTimer += this.dt;
     this.msTimer++;
-    if (this.msTimer >= 335 && this.strat.includes("Solarswap") && (!this.strat.includes("SolarswapLong") || this.msTimediffTimer >= this.solarswapLongPoint * 10)) {
+    if (this.msTimer >= 335 && this.strat.includes("Solarswap") && (!this.strat.includes("SolarswapLong") || this.msTimediffTimer >= this.solarswapLongPoint)) {
       this.x = this.defaultStates[this.milestones[0]][0];
       this.y = this.defaultStates[this.milestones[0]][1];
       this.z = this.defaultStates[this.milestones[0]][2];
