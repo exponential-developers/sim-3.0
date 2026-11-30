@@ -418,18 +418,6 @@
       }
     },
     "T8": {
-      "stratSpecificInputs": {
-        "solarswapLongPoint": {
-          "label": "Solarswap every N seconds",
-          "type": "slider",
-          "validation": {
-            "type": "int",
-            "min": 0,
-            "max": 3600
-          },
-          "step": 1
-        }
-      },
       "strats": {
         "T8": {
           "stratFilterCondition": "Idle && (rho < 52 || rho >= 160)"
@@ -496,26 +484,6 @@
         },
         "T8PlaySolarswapCoast": {
           "stratFilterCondition": "Very-Active && ((rho >= 40 && rho < 52) || (rho >= 155))"
-        },
-        "T8SolarswapLong": {
-          "stratFilterCondition": "false",
-          "forcedCondition": "rho >= 155",
-          "specificInputs": {"solarswapLongPoint": null}
-        },
-        "T8SolarswapLongCoast": {
-          "stratFilterCondition": "false",
-          "forcedCondition": "rho >= 155",
-          "specificInputs": {"solarswapLongPoint": null}
-        },
-        "T8PlaySolarswapLong": {
-          "stratFilterCondition": "false",
-          "forcedCondition": "rho >= 155",
-          "specificInputs": {"solarswapLongPoint": null}
-        },
-        "T8PlaySolarswapLongCoast": {
-          "stratFilterCondition": "false",
-          "forcedCondition": "rho >= 155",
-          "specificInputs": {"solarswapLongPoint": null}
         }
       }
     },
