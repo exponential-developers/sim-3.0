@@ -335,7 +335,7 @@ class t8Sim extends traditionalTheoryClass<theory> {
       this.pubTableCollector.collectData(this);
     }
     let stratExtra = "";
-    if (this.strat.includes("SolarswapLong")) {
+    if (this.strat.includes("Timediff")) {
       stratExtra += ` ${this.solarswapLongPoint}s`;
     }
     if (this.strat.includes("SingleMS")) {
