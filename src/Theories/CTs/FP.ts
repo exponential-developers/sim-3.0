@@ -3,7 +3,7 @@ import { ptDecodeFormat2 } from "../../Utils/ptDecode";
 import Variable from "../../Utils/variable";
 import { ExponentialValue, StepwisePowerSumValue, BaseValue } from "../../Utils/value";
 import { CompositeCost, ExponentialCost, FirstFreeCost } from '../../Utils/cost';
-import { add, l10, subtract, getBestResult, toCallables, add2 } from "../../Utils/helpers";
+import { add, l10, subtract, getBestResult, toCallables } from "../../Utils/helpers";
 import { traditionalConverter } from "../../Utils/progressConversion";
 import traditionalTheoryClass from "../traditionalTheory";
 
@@ -34,22 +34,6 @@ async function fp(data: theoryData<theory>): Promise<simResult<theory>> {
   if(Object.keys(extended_pubtable).length === 0) {
     const {default: raw_extended_pubtable } = await import("./helpers/FPextendedPT_coded.json");
     extended_pubtable = await ptDecodeFormat2(raw_extended_pubtable);
-  }
-  if (data.strat.includes("BurstC1N")) {
-    const ratios = [1.01, 1.02, 1.03, 1.04, 1.05, 1.06, 1.07, 1.08, 1.09, 1.1, 1.11, 1.12, 1.13, 1.14, 1.15];
-
-    const sim = new fpSim(data);
-    sim.ntermsRatio = l10(ratios[0]);
-    let res = await sim.simulate();
-    res.strat += ` ${ratios[0].toFixed(2)}`;
-    for (let i = 1; i < ratios.length; i++) {
-      const sim2 = new fpSim(data);
-      sim2.ntermsRatio = l10(ratios[i]);
-      const res2 = await sim2.simulate();
-      res2.strat += ` ${ratios[i].toFixed(2)}`;
-      res = getBestResult(res, res2);
-    }
-    return res;
   }
   const sim = new fpSim(data);
   const res = await sim.simulate();
@@ -99,8 +83,6 @@ class fpSim extends traditionalTheoryClass<theory> {
   bestRes: simResult | null;
   doContinuityFork: boolean;
 
-  ntermsRatio: number = 1;
-
   getBuyingConditions(): conditionFunction[] {
     const idleStrat = new Array(8).fill(true);
     const activeStrat = [
@@ -145,49 +127,7 @@ class fpSim extends traditionalTheoryClass<theory> {
         return cond1 && cond2;
       }, //q2 - 4
       true, //r1 - 5
-      () => {
-        if (this.n >= 20000) { // reached n cap so don't buy
-          return false;
-        }
-
-        if (!this.strat.includes("BurstC1N")) {
-          return true;
-        }
-
-        // autobuy n if n > (2^a + 2^(a - 1))
-        const floorLog2n = Math.floor(Math.log2(this.n));
-        if (this.n >= (2 ** floorLog2n) + (2 ** (floorLog2n - 1))) {
-          return true;
-        }
-
-        // purchase n only if sqrt(n) increases
-        const sqrtN = Math.floor(Math.sqrt(this.n));
-        let nextSqrtNLevel = this.variables[6].level + 1;
-        while (Math.floor(Math.sqrt(this.getN(nextSqrtNLevel))) === sqrtN) {
-          nextSqrtNLevel++;
-        }
-        if (this.rho.value >= this.variables[6].getCostForLevels(this.variables[6].level, nextSqrtNLevel)) {
-          return true;
-        }
-
-        const rhodotExp = 7 + (this.milestones[4] > 0 ? this.variables[7].value - 2 : 0);
-        const qdotExp = 7 + (this.milestones[4] > 0 ? this.variables[7].value : 0);
-        let totalCost = this.variables[6].cost;
-        let level = this.variables[6].level + 1;
-        while (true) {
-          if (this.rho.value < totalCost) {
-            return false;
-          }
-          
-          const values = this.updateNValues(this.getN(level));
-          if (l10(values.T_n / this.T_n) * rhodotExp >= this.ntermsRatio || l10(values.U_n / this.U_n) * qdotExp >= this.ntermsRatio) {
-            return this.rho.value >= totalCost;
-          }
-
-          level++;
-          totalCost = add2(totalCost, this.variables[6].getCostForLevel(level));
-        }
-      }, //n1 - 6
+      true, //n1 - 6
       true, //s - 7
     ];
 
@@ -198,8 +138,6 @@ class fpSim extends traditionalTheoryClass<theory> {
       FPdMS: activeStrat,
       FPmodBurstC1: activeBurstStrat,
       FPmodBurstC1MS: activeBurstStrat,
-      FPmodBurstC1N: activeBurstStrat,
-      FPmodBurstC1NMS: activeBurstStrat,
     };
     return toCallables(conditions[this.strat]);
   }
@@ -245,13 +183,6 @@ class fpSim extends traditionalTheoryClass<theory> {
     if (this.milestones[3] === 0) return l10(3) * (n - 1);
     return l10(1 / 3) + subtract(l10(2) + l10(3) * n, l10(3));
   }
-  updateNValues(n: number): { T_n: number, U_n: number, S_n: number } {
-    return {
-      T_n: this.T(n),
-      U_n: this.U(n),
-      S_n: this.S(Math.floor(Math.sqrt(n))),
-    }
-  }
   updateN() {
     this.T_n = this.T(this.n);
     this.U_n = this.U(this.n);
@@ -291,12 +222,12 @@ class fpSim extends traditionalTheoryClass<theory> {
     this.coasting = new Array(this.variables.length).fill(false);
     this.bestRes = null;
     this.doContinuityFork = true;
-    /*if (this.lastPubRho >= 1200 && this.lastPubRho < 3490 && this.strat !== "FP") {
+    if (this.lastPubRho >= 1200 && this.lastPubRho < 3490 && this.strat !== "FP") {
       let newpubtable: pubTable = this.lastPubRho < 1990 ? pubtable : extended_pubtable;
       let pubseek = Math.round(this.lastPubRho * 8);
       this.forcedPubRho = newpubtable[pubseek.toString()] / 8;
       if (this.forcedPubRho === undefined) this.forcedPubRho = Infinity;
-    }*/
+    }
 
     this.doSimEndConditions = () => this.forcedPubRho == Infinity;
     this.updateMilestones();
@@ -353,15 +284,12 @@ class fpSim extends traditionalTheoryClass<theory> {
     const result = this.createResult();
     return getBestResult(result, this.bestRes);
   }
-  getN(level: number): number {
-    const term1 = stepwiseSum(level, 1, 40);
-    const term2 = this.milestones[1] > 0 ? Math.floor(stepwiseSum(Math.max(0, level - 30), 1, 35) * 2) : 0;
-    const term3 = this.milestones[1] > 1 ? Math.floor(stepwiseSum(Math.max(0, level - 69), 1, 30) * 2.4) : 0;
-    return 1 + term1 + term2 + term3;
-  }
   tick() {
     if (this.updateN_flag) {
-      this.n = Math.min(20000, this.getN(this.variables[6].level));
+      const term1 = stepwiseSum(this.variables[6].level, 1, 40);
+      const term2 = this.milestones[1] > 0 ? Math.floor(stepwiseSum(Math.max(0, this.variables[6].level - 30), 1, 35) * 2) : 0;
+      const term3 = this.milestones[1] > 1 ? Math.floor(stepwiseSum(Math.max(0, this.variables[6].level - 69), 1, 30) * 2.4) : 0;
+      this.n = Math.min(20000, 1 + term1 + term2 + term3);
       this.updateN();
       this.updateN_flag = false;
     }
