@@ -6,6 +6,7 @@ import { ExponentialCost, FirstFreeCost } from '../../Utils/cost';
 import { add, l10, subtract, getBestResult, getLastLevel, toCallables } from "../../Utils/helpers";
 import { traditionalConverter } from "../../Utils/progressConversion";
 import traditionalTheoryClass from "../traditionalTheory";
+import { trueFunc } from "../../Utils/functions";
 
 type theory = "CSR2";
 type pubTable = Record<string, number>;
@@ -29,6 +30,37 @@ async function csr2(data: theoryData<theory>): Promise<simResult<theory>> {
   if(Object.keys(pubtable).length === 0) {
     const { default: raw_pubtable } = await import("./helpers/CSR2pubtable_coded.json");
     pubtable = await ptDecodeFormat2(raw_pubtable);
+  }
+  if (data.strat === "CSR2Haxab" || data.strat === "CSR2HaxabPT") {
+    const activeCoastData: theoryData<theory> = { ...data, strat: "CSR2XLPT" };
+    const activeCoastSim = new csr2Sim(activeCoastData);
+    const activeCoastRes = await activeCoastSim.simulate(activeCoastData);
+    const activeLastLevels = [
+      getLastLevel(`q1`, activeCoastRes.boughtVars),
+      getLastLevel(`q2`, activeCoastRes.boughtVars),
+      getLastLevel(`c1`, activeCoastRes.boughtVars),
+      getLastLevel(`n`, activeCoastRes.boughtVars),
+      getLastLevel(`c2`, activeCoastRes.boughtVars),
+    ];
+    if (activeLastLevels[3] === 0) activeLastLevels[3] = activeCoastSim.variables[3].level;
+
+    const semiIdleCoastData: theoryData<theory> = { ...data, strat: "CSR2PT" };
+    const semiIdleCoastSim = new csr2Sim(semiIdleCoastData);
+    const semiIdleCoastRes = await semiIdleCoastSim.simulate(semiIdleCoastData);
+    const semiIdleLastLevels = [
+      getLastLevel(`q1`, semiIdleCoastRes.boughtVars),
+      getLastLevel(`q2`, semiIdleCoastRes.boughtVars),
+      getLastLevel(`c1`, semiIdleCoastRes.boughtVars),
+      getLastLevel(`n`, semiIdleCoastRes.boughtVars),
+      getLastLevel(`c2`, semiIdleCoastRes.boughtVars),
+    ];
+    if (semiIdleLastLevels[3] === 0) semiIdleLastLevels[3] = semiIdleCoastSim.variables[3].level;
+
+    const sim = new csr2Sim(data);
+    sim.haxabCoast = [ ...semiIdleLastLevels, ...activeLastLevels ];
+    console.log(sim.haxabCoast);
+    const res = await sim.simulate(data);
+    return res;
   }
   const sim = new csr2Sim(data);
   const res = await sim.simulate(data);
@@ -55,6 +87,8 @@ class csr2Sim extends traditionalTheoryClass<theory> {
   lowbounds: number[];
   highbounds: number[];
 
+  haxabCoast: number[] = [];
+
   getBuyingConditions(): conditionFunction[] {
     const idlestrat = [true, true, true, true, true];
     const activeStrat = [
@@ -79,6 +113,21 @@ class csr2Sim extends traditionalTheoryClass<theory> {
         () => this.variables[3].cost + l10(1.3) < this.variables[4].cost,
         true,
       ];
+    
+    const haxabFunc = (varIndex: number): boolean => {
+      if (this.variables[0].level >= this.haxabCoast[0] && this.variables[1].level >= this.haxabCoast[1] && this.variables[2].level >= this.haxabCoast[2] && this.variables[3].level >= this.haxabCoast[3] && this.variables[4].level >= this.haxabCoast[4]) {
+        return this.variables[varIndex].level < this.haxabCoast[varIndex + 5];
+      } else {
+        return this.variables[varIndex].level < this.haxabCoast[varIndex];
+      }
+    };
+    const haxabStrat = [
+      () => haxabFunc(0),
+      () => haxabFunc(1),
+      () => haxabFunc(2),
+      () => haxabFunc(3),
+      () => haxabFunc(4),
+    ];
 
     const conditions: Record<stratType[theory], (boolean | conditionFunction)[]> = {
       CSR2: idlestrat,
@@ -86,7 +135,9 @@ class csr2Sim extends traditionalTheoryClass<theory> {
       CSR2d: activeStrat,
       CSR2dPT: activeStrat,
       CSR2XL: activeXLstrat,
-      CSR2XLPT: activeXLstrat
+      CSR2XLPT: activeXLstrat,
+      CSR2Haxab: haxabStrat,
+      CSR2HaxabPT: haxabStrat,
     };
     return toCallables(conditions[this.strat]);
   }
