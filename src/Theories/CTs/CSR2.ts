@@ -58,7 +58,6 @@ async function csr2(data: theoryData<theory>): Promise<simResult<theory>> {
 
     const sim = new csr2Sim(data);
     sim.haxabCoast = [ ...semiIdleLastLevels, ...activeLastLevels ];
-    console.log(sim.haxabCoast);
     const res = await sim.simulate(data);
     return res;
   }
@@ -274,6 +273,7 @@ class csr2Sim extends traditionalTheoryClass<theory> {
 
     this.forcedPubRho = other.forcedPubRho;
     this.coasting = [...other.coasting];
+    this.haxabCoast = other.haxabCoast;
   }
   copy(): csr2Sim {
     let newsim = new csr2Sim(super.getDataForCopy());

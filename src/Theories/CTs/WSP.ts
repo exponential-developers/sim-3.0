@@ -37,7 +37,39 @@ async function wsp(data: theoryData<theory>): Promise<simResult<theory>> {
     passivePubTable = prepareTable(await ptDecodeFormat1(rawPassivePubTable), "000");
   }
   let res: simResult<theory>;
-  if(data.strat.includes("Coast")) {
+  if (data.strat.includes("Haxab")) {
+    const activePT = activePubTable;
+    const passivePT = passivePubTable;
+
+    if (data.strat.includes("ActivePT")) passivePubTable = activePT;
+    else activePubTable = passivePT;
+
+    const activeCoastRes = await wsp({ ...data, strat: "WSPdPTStopC1Coast" });
+    const activeLastLevels = [
+      getLastLevel(`q1`, activeCoastRes.boughtVars),
+      getLastLevel(`q2`, activeCoastRes.boughtVars),
+      getLastLevel(`n`, activeCoastRes.boughtVars),
+      getLastLevel(`c1`, activeCoastRes.boughtVars),
+      getLastLevel(`c2`, activeCoastRes.boughtVars),
+    ];
+    
+    const semiIdleCoastRes = await wsp({ ...data, strat: "WSPPTStopC1Coast" });
+    const semiIdleLastLevels = [
+      getLastLevel(`q1`, semiIdleCoastRes.boughtVars),
+      getLastLevel(`q2`, semiIdleCoastRes.boughtVars),
+      getLastLevel(`n`, semiIdleCoastRes.boughtVars),
+      getLastLevel(`c1`, semiIdleCoastRes.boughtVars),
+      getLastLevel(`c2`, semiIdleCoastRes.boughtVars),
+    ];
+    
+    const sim = new wspSim(data);
+    sim.haxabCoast = [ ...semiIdleLastLevels, ...activeLastLevels ];
+    console.log(sim.haxabCoast);
+    res = await sim.simulate();
+
+    if (data.strat.includes("ActivePT")) passivePubTable = passivePT;
+    else activePubTable = passivePT;
+  } else if (data.strat.includes("Coast")) {
     let data2: theoryData<theory> = {
       ...data,
       strat: data.strat.replace("PT", "").replace("Coast", "").replace("PostRecovery", "") as stratType[theory]
@@ -60,7 +92,6 @@ async function wsp(data: theoryData<theory>): Promise<simResult<theory>> {
       }
     }
     res = await sim.simulate();
-
   }
   else {
     const sim = new wspSim(data);
@@ -73,6 +104,8 @@ class wspSim extends traditionalTheoryClass<theory> {
   q: number;
   S: number;
   updateS_flag: boolean;
+
+  haxabCoast: number[] = [];
 
   getBuyingConditions(): conditionFunction[] {
     let c1weight = 0;
@@ -100,6 +133,21 @@ class wspSim extends traditionalTheoryClass<theory> {
         Math.min(this.variables[1].cost, this.variables[2].cost, this.milestones[1] > 0 ? this.variables[4].cost : Infinity) || this.t < 15,
       true,
     ]);
+    
+    const haxabFunc = (varIndex: number): boolean => {
+      if (this.variables[0].level >= this.haxabCoast[0] && this.variables[1].level >= this.haxabCoast[1] && this.variables[2].level >= this.haxabCoast[2] && (this.lastPubRho >= 450 || this.variables[3].level >= this.haxabCoast[3]) && this.variables[4].level >= this.haxabCoast[4]) {
+        return this.variables[varIndex].level < this.haxabCoast[varIndex + 5];
+      } else {
+        return this.variables[varIndex].level < this.haxabCoast[varIndex];
+      }
+    };
+    const haxabStrat = [
+      () => haxabFunc(0),
+      () => haxabFunc(1),
+      () => haxabFunc(2),
+      () => this.lastPubRho < 450 ? haxabFunc(3) : this.t < 15,
+      () => haxabFunc(4),
+    ];
 
     let conditions: Record<stratType[theory], (boolean | conditionFunction)[]> = {
       WSP: [true, true, true, true, true],
@@ -126,6 +174,8 @@ class wspSim extends traditionalTheoryClass<theory> {
       ],
       WSPdStopC1Coast: WSPdStopC1CoastQ1,
       WSPdPTStopC1Coast: WSPdStopC1CoastQ1,
+      WSPHaxabPassivePT: haxabStrat,
+      WSPHaxabActivePT: haxabStrat,
     };
     return toCallables(conditions[this.strat]);
   }
@@ -173,7 +223,7 @@ class wspSim extends traditionalTheoryClass<theory> {
     ];
     this.S = 0;
     this.updateS_flag = false;
-    if(this.strat == "WSPdPTStopC1Coast" || this.strat == "WSPPTStopC1Coast") {
+    if(this.strat == "WSPdPTStopC1Coast" || this.strat == "WSPPTStopC1Coast" || this.strat.includes("Haxab")) {
       if (this.lastPubRho < 1499)
       {
         let pubSeek = (Math.round(this.lastPubRho * 10) / 10).toFixed(4);
@@ -238,6 +288,7 @@ class wspSim extends traditionalTheoryClass<theory> {
     this.updateS_flag = other.updateS_flag;
     this.S = other.S;
     this.q = other.q;
+    this.haxabCoast = other.haxabCoast;
   }
   copy() {
     let sim = new wspSim(this.getDataForCopy());

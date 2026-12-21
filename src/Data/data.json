@@ -512,6 +512,12 @@
         },
         "WSPPostRecoveryStopC1Coast": {
           "stratFilterCondition": "false"
+        },
+        "WSPHaxabPassivePT": {
+          "stratFilterCondition": "Semi-Idle"
+        },
+        "WSPHaxabActivePT": {
+          "stratFilterCondition": "Semi-Idle"
         }
       }
     },
