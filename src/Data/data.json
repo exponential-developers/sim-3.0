@@ -77,6 +77,10 @@
     },
     "T3": {
       "strats": {
+        "T3pacov1": {
+          "stratFilterCondition": "Very-Active && rho >= 175",
+          "forcedCondition": "rho >= 125"
+        },
         "T3Play2": {
           "stratFilterCondition": "Very-Active && rho > 250 ",
           "forcedCondition": "rho >= 125"
