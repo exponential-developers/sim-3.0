@@ -64,7 +64,7 @@
         "T2QS": {
           "stratFilterCondition": "Semi-Idle && rho < 250"
         },
-        "T2Haxolotl":  {
+        "T2Haxolotl": {
           "stratFilterCondition": "false"
         },
         "T2ROI": {
@@ -78,7 +78,7 @@
     "T3": {
       "strats": {
         "T3pacov1": {
-          "stratFilterCondition": "Very-Active && rho >= 175",
+          "stratFilterCondition": "Very-Active && rho >= 300",
           "forcedCondition": "rho >= 125"
         },
         "T3Play2": {
@@ -306,11 +306,15 @@
         },
         "T6SnaxIdleRecovery": {
           "stratFilterCondition": "false",
-          "specificInputs": {"idleRcvStop": null}
+          "specificInputs": {
+            "idleRcvStop": null
+          }
         },
         "T6SnaxIdleRecoveryCoast": {
           "stratFilterCondition": "false",
-          "specificInputs": {"idleRcvStop": null}
+          "specificInputs": {
+            "idleRcvStop": null
+          }
         },
         "T6C3d": {
           "stratFilterCondition": "(Active || Very-Active) && rho < 25"
@@ -336,12 +340,16 @@
         "T6C5dIdleRecovery": {
           "stratFilterCondition": "false",
           "forcedCondition": "rho >= 125",
-          "specificInputs": {"idleRcvStop": null}
+          "specificInputs": {
+            "idleRcvStop": null
+          }
         },
         "T6C5dIdleRecoveryCoast": {
           "stratFilterCondition": "false",
           "forcedCondition": "rho >= 125",
-          "specificInputs": {"idleRcvStop": null}
+          "specificInputs": {
+            "idleRcvStop": null
+          }
         },
         "T6AI": {
           "stratFilterCondition": "Very-Active && rho >= 100"
@@ -587,64 +595,64 @@
         }
       }
     },
-    "FI":{
-      "strats":{
-        "FI":{
-          "stratFilterCondition":"Idle || rho <= 30"
+    "FI": {
+      "strats": {
+        "FI": {
+          "stratFilterCondition": "Idle || rho <= 30"
         },
-        "FIPTCoast":{
-          "stratFilterCondition":"(Semi-Idle || (!Idle && rho <= 30)) && rho < 1499"
+        "FIPTCoast": {
+          "stratFilterCondition": "(Semi-Idle || (!Idle && rho <= 30)) && rho < 1499"
         },
-        "FICoast":{
-          "stratFilterCondition":"(Semi-Idle || (!Idle && rho <= 30)) && rho >= 1499"
+        "FICoast": {
+          "stratFilterCondition": "(Semi-Idle || (!Idle && rho <= 30)) && rho >= 1499"
         },
         "FId": {
-          "stratFilterCondition":"Active || Very-Active"
+          "stratFilterCondition": "Active || Very-Active"
         },
         "FIdCoast": {
-          "stratFilterCondition":"Active || Very-Active"
+          "stratFilterCondition": "Active || Very-Active"
         },
-        "FIPermaSwap":{
-          "stratFilterCondition":"Idle && rho >= 1000 && rho <= 1300"
+        "FIPermaSwap": {
+          "stratFilterCondition": "Idle && rho >= 1000 && rho <= 1300"
         },
-        "FIPTPermaSwapCoast":{
-          "stratFilterCondition":"Semi-Idle && rho >= 1000 && rho <= 1300"
+        "FIPTPermaSwapCoast": {
+          "stratFilterCondition": "Semi-Idle && rho >= 1000 && rho <= 1300"
         },
-        "FIPermaSwapCoast":{
-          "stratFilterCondition":"false"
+        "FIPermaSwapCoast": {
+          "stratFilterCondition": "false"
         },
-        "FIdPermaSwap":{
-          "stratFilterCondition":"(Active || Very-Active) && rho >= 1000 && rho <= 1300"
+        "FIdPermaSwap": {
+          "stratFilterCondition": "(Active || Very-Active) && rho >= 1000 && rho <= 1300"
         },
-        "FIdPermaSwapCoast":{
-          "stratFilterCondition":"(Active || Very-Active) && rho >= 1000 && rho <= 1300"
+        "FIdPermaSwapCoast": {
+          "stratFilterCondition": "(Active || Very-Active) && rho >= 1000 && rho <= 1300"
         },
-        "FIMS":{
-          "stratFilterCondition":"(Active || Very-Active) && rho < 950"
+        "FIMS": {
+          "stratFilterCondition": "(Active || Very-Active) && rho < 950"
         },
-        "FIMSCoast":{
-          "stratFilterCondition":"(Active || Very-Active) && rho < 950"
+        "FIMSCoast": {
+          "stratFilterCondition": "(Active || Very-Active) && rho < 950"
         },
-        "FIPTMSCoast":{
-          "stratFilterCondition":"rho <= 30 && (Active || Very-Active)"
+        "FIPTMSCoast": {
+          "stratFilterCondition": "rho <= 30 && (Active || Very-Active)"
         },
         "FIMSd": {
-          "stratFilterCondition":"(Active || Very-Active) && rho < 950"
+          "stratFilterCondition": "(Active || Very-Active) && rho < 950"
         },
         "FIMSdCoast": {
-          "stratFilterCondition":"(Active || Very-Active) && rho < 950"
+          "stratFilterCondition": "(Active || Very-Active) && rho < 950"
         },
-        "FIMSPermaSwap":{
-          "stratFilterCondition":"(Active || Very-Active) && rho >= 1025 && rho < 1150"
+        "FIMSPermaSwap": {
+          "stratFilterCondition": "(Active || Very-Active) && rho >= 1025 && rho < 1150"
         },
-        "FIMSPermaSwapCoast":{
-          "stratFilterCondition":"(Active || Very-Active) && rho >= 1025 && rho < 1150"
+        "FIMSPermaSwapCoast": {
+          "stratFilterCondition": "(Active || Very-Active) && rho >= 1025 && rho < 1150"
         },
-        "FIMSdPermaSwap":{
-          "stratFilterCondition":"(Active || Very-Active) && rho >= 1025 && rho < 1150"
+        "FIMSdPermaSwap": {
+          "stratFilterCondition": "(Active || Very-Active) && rho >= 1025 && rho < 1150"
         },
-        "FIMSdPermaSwapCoast":{
-          "stratFilterCondition":"(Active || Very-Active) && rho >= 1025 && rho < 1150"
+        "FIMSdPermaSwapCoast": {
+          "stratFilterCondition": "(Active || Very-Active) && rho >= 1025 && rho < 1150"
         }
       }
     },
@@ -699,7 +707,7 @@
         "RZdMS": {
           "stratFilterCondition": "(Active || Very-Active) && rho >= 45 && rho < 400"
         },
-        "RZdBHRewind" : {
+        "RZdBHRewind": {
           "stratFilterCondition": "Very-Active && rho >= 860 && rho <= 3000"
         }
       }
@@ -859,7 +867,7 @@
           "stratFilterCondition": "(Active || Very-Active) && rho < 250"
         },
         "BaPAIMS2": {
-          "UI_visible":false,
+          "UI_visible": false,
           "stratFilterCondition": "(Active || Very-Active) && rho < 250 && false"
         },
         "BaPd": {
@@ -871,7 +879,7 @@
       }
     },
     "BT": {
-      "UI_visible":false,
+      "UI_visible": false,
       "strats": {
         "BT": {
           "stratFilterCondition": "Idle || Semi-Idle"
@@ -882,7 +890,7 @@
       }
     },
     "TC": {
-      "UI_visible":false,
+      "UI_visible": false,
       "strats": {
         "TC": {
           "stratFilterCondition": "true"
@@ -940,7 +948,7 @@
       }
     },
     "BD": {
-      "UI_visible":false,
+      "UI_visible": false,
       "strats": {
         "BD": {
           "stratFilterCondition": "Idle"
@@ -948,14 +956,12 @@
         "BDCoast": {
           "stratFilterCondition": "Semi-Idle"
         },
-        
         "BD2": {
           "stratFilterCondition": "false"
         },
         "BD2Coast": {
           "stratFilterCondition": "Semi-Idle || Active || Very-Active"
         },
-
         "BDManageKSingleMS": {
           "stratFilterCondition": "false"
         },
@@ -965,7 +971,7 @@
       }
     },
     "ILC": {
-      "UI_visible":false,
+      "UI_visible": false,
       "strats": {
         "ILC": {
           "stratFilterCondition": "false"
@@ -1031,9 +1037,36 @@
       }
     }
   },
-  "stratCategories": ["Best Overall", "Best Active", "Best Semi-Idle", "Best Idle"],
-  "modes": ["All", "Single sim", "Chain", "Steps", "Comparison", "StepChain", "Amount", "Time", "Time diff.", "Pub Table"],
-  "modeInputDescriptions": ["", "", "", "Step length: ", "", "Step length: ", "Amount of pubs (Chain): ", "Total Time: ", "", "Step length: "],
+  "stratCategories": [
+    "Best Overall",
+    "Best Active",
+    "Best Semi-Idle",
+    "Best Idle"
+  ],
+  "modes": [
+    "All",
+    "Single sim",
+    "Chain",
+    "Steps",
+    "Comparison",
+    "StepChain",
+    "Amount",
+    "Time",
+    "Time diff.",
+    "Pub Table"
+  ],
+  "modeInputDescriptions": [
+    "",
+    "",
+    "",
+    "Step length: ",
+    "",
+    "Step length: ",
+    "Amount of pubs (Chain): ",
+    "Total Time: ",
+    "",
+    "Step length: "
+  ],
   "modeInputPlaceholder": [
     "<sigma> <t1>* [t2]* ... [wsp]* ... [bap]* \n\n*[r/t/m] = rho/tau/total multiplier | default tau\n\nOr: input your save here and click \"Load save\"",
     "",
