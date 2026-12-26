@@ -30,6 +30,10 @@
         "T1RatioCoast": {
           "stratFilterCondition": "(Very-Active && rho < 250) || Active"
         },
+        "T1pacov1": {
+          "stratFilterCondition": "Very-Active && rho >= 150",
+          "forcedCondition": "rho >= 150"
+        },
         "T1SolarXLII": {
           "stratFilterCondition": "Very-Active"
         },
