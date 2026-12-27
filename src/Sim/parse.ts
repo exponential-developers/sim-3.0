@@ -407,6 +407,7 @@ function parseSimAll(): SimAllQuery {
         sigma: sigma,
         values: new_values,
         veryActive: UI.controls.veryActiveToggle.checked,
+        expert: UI.controls.expertToggle.checked,
         semiIdle: UI.controls.semiIdleToggle.checked,
         stratType: settings.simAllStrats,
         settings: settings

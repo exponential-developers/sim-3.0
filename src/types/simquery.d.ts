@@ -8,7 +8,7 @@ type BaseSingleTheoryQuery<T extends theoryType> = BaseSimQuery & {
     theorySpecificInputs: SpecificInputRecord<T>;
 }
 
-type stratCategoryType = "Best Overall" | "Best Active" | "Best Semi-Idle" | "Best Idle";
+type stratCategoryType = "Best Overall" | "Best Overall (Includes Expert Strategies)" | "Best Active" | "Best Semi-Idle" | "Best Idle";
 type FullStratType<T extends theoryType> = stratType[T] | stratCategoryType;
 
 type SingleSimQuery<T extends theoryType, S extends FullStratType<T> = FullStratType<T>> = BaseSingleTheoryQuery<T> & {
@@ -74,6 +74,7 @@ type SimAllQuery = BaseSimQuery & {
     theorySpecificInputs: SpecificInputFullRecord
     values: AllModeProgressValue[];
     veryActive: boolean;
+    expert: boolean;
     semiIdle: boolean;
     stratType: SettingsSimAllStratsMode;
 }

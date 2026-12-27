@@ -8,7 +8,8 @@ const defaultTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ?
 export function setSimState() {
   localStorage.setItem("simAllSettings", JSON.stringify([
     UI.controls.semiIdleToggle.checked, 
-    UI.controls.veryActiveToggle.checked
+    UI.controls.veryActiveToggle.checked,
+    UI.controls.expertToggle.checked
   ]));
   localStorage.setItem(
     "simState",
@@ -47,9 +48,10 @@ function getSavedSpecificInputs(inputs: Partial<SpecificInputFullRecord>) {
 
 export function getSimState() {
   //Sim All Settings
-  const simAllSettings: [boolean, boolean] = JSON.parse(localStorage.getItem("simAllSettings") ?? "[true, false]");
+  const simAllSettings: [boolean, boolean, boolean?] = JSON.parse(localStorage.getItem("simAllSettings") ?? "[true, false, false]");
   UI.controls.semiIdleToggle.checked = simAllSettings[0];
   UI.controls.veryActiveToggle.checked = simAllSettings[1];
+  UI.controls.expertToggle.checked = simAllSettings[2] ?? false;
 
   // Sim Settings
   const state = JSON.parse(localStorage.getItem("simState") ?? defaultState);
