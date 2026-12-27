@@ -430,6 +430,10 @@
         "T7PlaySpqceyCoast": {
           "stratFilterCondition": "(Active || Very-Active) && rho >= 100",
           "forcedCondition": "rho >= 100"
+        },
+        "T7pacov1": {
+          "stratFilterCondition": "Very-Active && rho >= 175",
+          "forcedCondition": "rho >= 175"
         }
       }
     },
