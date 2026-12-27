@@ -1,9 +1,10 @@
 import jsonData from "../Data/data.json" with { type: "json" };
 
-const stratConditionArgs = ["very_active", "active", "semi_idle", "idle", "tau", "rho", "laststrat"];
+const stratConditionArgs = ["very_active", "expert", "active", "semi_idle", "idle", "tau", "rho", "laststrat"];
 
 type stratConditionFunction = (
   very_active: boolean,
+  expert: boolean,
   active: boolean,
   semi_idle: boolean,
   idle: boolean,
@@ -57,7 +58,17 @@ function parseExpression(expression: string) {
 
 export function getStrats<T extends theoryType>(theory: T, tau: number, rho: number, type: string, lastStrat: string, stratFilter = true): stratType[T][] {
   const strats: stratType[T][] = [];
-  const args = [...jsonData.stratCategories.map((v) => v === type), tau, rho, lastStrat] as [boolean, boolean, boolean, boolean, number, number, string];
+  const isExpert = type === "Best Overall (Includes Expert Strategies)";
+  const args = [
+    type === "Best Overall" || isExpert,
+    isExpert,
+    type === "Best Active",
+    type === "Best Semi-Idle",
+    type === "Best Idle",
+    tau,
+    rho,
+    lastStrat
+  ] as [boolean, boolean, boolean, boolean, boolean, number, number, string];
   for (const strat of (Object.keys(stratData[theory].strats) as stratType[T][])) {
     if (
       (stratData[theory].strats[strat].stratFilterCondition(...args) || !stratFilter) 

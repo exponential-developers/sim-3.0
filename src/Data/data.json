@@ -31,7 +31,7 @@
           "stratFilterCondition": "(Very-Active && rho < 250) || Active"
         },
         "T1pacov1": {
-          "stratFilterCondition": "Very-Active && rho >= 150",
+          "stratFilterCondition": "Expert && rho >= 150",
           "forcedCondition": "rho >= 150"
         },
         "T1SolarXLII": {
@@ -82,7 +82,7 @@
     "T3": {
       "strats": {
         "T3pacov1": {
-          "stratFilterCondition": "Very-Active && rho >= 300",
+          "stratFilterCondition": "Expert && rho >= 300",
           "forcedCondition": "rho >= 125"
         },
         "T3Play2": {
@@ -432,7 +432,7 @@
           "forcedCondition": "rho >= 100"
         },
         "T7pacov1": {
-          "stratFilterCondition": "Very-Active && rho >= 175",
+          "stratFilterCondition": "Expert && rho >= 175",
           "forcedCondition": "rho >= 175"
         }
       }
@@ -506,7 +506,7 @@
           "stratFilterCondition": "Very-Active && ((rho >= 40 && rho < 52) || (rho >= 155))"
         },
         "T8pacov1": {
-          "stratFilterCondition": "Very-Active && rho >= 155",
+          "stratFilterCondition": "Expert && rho >= 155",
           "forcedCondition": "rho >= 155"
         }
       }
@@ -1051,6 +1051,7 @@
   },
   "stratCategories": [
     "Best Overall",
+    "Best Overall (Includes Expert Strategies)",
     "Best Active",
     "Best Semi-Idle",
     "Best Idle"

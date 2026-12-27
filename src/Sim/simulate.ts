@@ -79,6 +79,7 @@ async function singleSim<T extends theoryType>(query: SingleSimQuery<T>): Promis
     const converter = theoryInterface[query.theory].converter;
     const strats = query.strat == "Best Active" 
     || query.strat == "Best Overall" 
+    || query.strat == "Best Overall (Includes Expert Strategies)"
     || query.strat == "Best Semi-Idle" 
     || query.strat == "Best Idle"
         ? getStrats(
@@ -440,7 +441,7 @@ async function simAll(query: SimAllQuery): Promise<SimAllResponse> {
         }
         const activeRes = query.stratType != "idle"
             ? (await singleSim({
-                strat: query.veryActive ? "Best Overall" : "Best Active",
+                strat: query.expert ? "Best Overall (Includes Expert Strategies)" : (query.veryActive ? "Best Overall" : "Best Active"),
                 ...queryData
             })).result
             : defaultResult();

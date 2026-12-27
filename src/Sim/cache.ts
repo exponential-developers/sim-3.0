@@ -43,7 +43,8 @@ function cacheFilterQueryAll(query: SimAllQuery): SimAllQuery {
     const cachedQuery: SimAllQuery = JSON.parse(cachedQueryJson);
     if (didSettingsChange(query.settings, cachedQuery.settings)
         || query.semiIdle !== cachedQuery.semiIdle
-        || query.veryActive !== cachedQuery.veryActive) {
+        || query.veryActive !== cachedQuery.veryActive
+        || query.expert !== cachedQuery.expert) {
         return query;
     }
     if (!cachedQuery.theorySpecificInputs) return query;

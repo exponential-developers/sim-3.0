@@ -30,6 +30,7 @@ const UI = {
         saveDistBtn: qs<HTMLButtonElement>(".saveDistBtn"),
         semiIdleToggle: qs<HTMLInputElement>(".semiIdleToggle"),
         veryActiveToggle: qs<HTMLInputElement>(".hardActiveToggle"),
+        expertToggle: qs<HTMLInputElement>(".expertToggle"),
         getDistBtn: qs(".getDistBtn"),
         loadSaveBtn: qs<HTMLButtonElement>(".loadSaveBtn"),
 
