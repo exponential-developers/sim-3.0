@@ -500,6 +500,10 @@
         },
         "T8PlaySolarswapCoast": {
           "stratFilterCondition": "Very-Active && ((rho >= 40 && rho < 52) || (rho >= 155))"
+        },
+        "T8pacov1": {
+          "stratFilterCondition": "Very-Active && rho >= 155",
+          "forcedCondition": "rho >= 155"
         }
       }
     },
