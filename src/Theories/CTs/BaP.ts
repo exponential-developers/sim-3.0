@@ -287,7 +287,7 @@ class bapSim extends traditionalTheoryClass<theory> {
     return weights;
   }
   buyVariables() {
-    if (!this.strat.includes("AI")) super.buyVariables();
+    if (!this.strat.includes("ModBurstC1")) super.buyVariables();
     else super.buyVariablesWeight();
   }
 }

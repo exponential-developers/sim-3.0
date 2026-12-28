@@ -165,7 +165,7 @@ class fiSim extends traditionalTheoryClass<theory> {
     const qf = q1m23 < 5 ? 4 : q1m23 < 10 ? 3 : q1m23 < 20 ? 2.5 : 2;
     const qpriority = [0, 1, 5, 6, 2, 3, 4];
     const rhopriority = [0, 1, 5, 6, 3, 4, 2];
-    if (this.strat.includes("MS") && q1mn_points > 0 && q1mn_points < 5 && this.msstate > 0) {
+    if (this.strat.includes("FIMS") && q1mn_points > 0 && q1mn_points < 5 && this.msstate > 0) {
       if (this.msstate == 1) // start q build
       {
         this.msstate = 2;

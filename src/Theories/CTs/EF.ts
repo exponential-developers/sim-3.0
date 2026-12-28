@@ -31,7 +31,7 @@ async function ef(data: theoryData<theory>): Promise<simResult<theory>> {
     const { default: raw_pubtable } = await import("./helpers/EFpubtable_coded.json");
     pubtable = await ptDecodeFormat2(raw_pubtable);
   }
-  if (data.strat !== "EFMod") {
+  if (data.strat !== "EFModStage") {
     const sim = new efSim(data);
     const res = await sim.simulate();
     return res;

@@ -40,7 +40,9 @@ async function wsp(data: theoryData<theory>): Promise<simResult<theory>> {
   if(data.strat.includes("Coast")) {
     let data2: theoryData<theory> = {
       ...data,
-      strat: data.strat.replace("PT", "").replace("Coast", "").replace("PostRecovery", "") as stratType[theory]
+      strat: data.strat === "WSPModRcvICoast"
+        ? "WSPStopC1"
+        : data.strat.replace("PT", "").replace("Coast", "").replace("RcvI", "") as stratType[theory]
     };
     const sim1 = new wspSim(data2);
     const res1 = await sim1.simulate();
