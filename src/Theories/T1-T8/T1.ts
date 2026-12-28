@@ -24,9 +24,9 @@ const T1: TheoryInterface<theory> = {
 export default T1;
 
 async function t1(data: theoryData<theory>): Promise<simResult<theory>> {
-  if (data.strat === "T1pacov1") return simulateT1Pacov(data);
+  if (data.strat === "T1AI") return simulateT1AI(data);
   let res;
-  if (["T1SolarXLII", "T1C34Coast", "T1C4Coast"].includes(data.strat)) {
+  if (["T1ModRatio", "T1C34Coast", "T1C4Coast"].includes(data.strat)) {
     const initialData: theoryData<theory> = {...data};
     const initialSim = new t1Sim(initialData);
     initialSim.doCoasting = false;
@@ -40,7 +40,7 @@ async function t1(data: theoryData<theory>): Promise<simResult<theory>> {
     sim.variables[0].setOriginalCap(lastQ1);
     sim.variables[1].setOriginalCap(lastQ2);
     sim.variables[4].setOriginalCap(lastC3);
-    if (data.strat === "T1SolarXLII") {
+    if (data.strat === "T1ModRatio") {
       sim.variables[0].configureCap(5);
     }
     else {
@@ -93,7 +93,7 @@ class t1Sim extends traditionalTheoryClass<theory> {
     const q1CoastCond = () => this.variables[0].shouldBuy;
     const q2CoastCond = () => this.variables[1].shouldBuy;
     const c3CoastCond = () => this.variables[4].shouldBuy;
-    const T1SolarXLII = [
+    const T1ModRatio = [
       () => // q1
         this.variables[0].cost + l10(5) <= this.rho.value &&
         this.variables[0].cost + l10(6 + (this.variables[0].level % 10)) <= this.variables[1].cost &&
@@ -104,7 +104,7 @@ class t1Sim extends traditionalTheoryClass<theory> {
       () => this.variables[4].cost + l10(this.c3Ratio) < this.rho.value,
       true,
     ];
-    const T1SolarXLIICoast = [
+    const T1ModRatioCoast = [
       () => // q1
           q1CoastCond() && (this.variables[0].cost + l10(5) <= this.rho.value &&
           this.variables[0].cost + l10(6 + (this.variables[0].level % 10)) <= this.variables[1].cost &&
@@ -138,10 +138,10 @@ class t1Sim extends traditionalTheoryClass<theory> {
         () => c3CoastCond() && (this.variables[4].cost + l10(this.c3Ratio) < this.rho.value),
         true,
       ],
-      T1pacov1: T1SolarXLIICoast,
-      T1SolarXLII: T1SolarXLIICoast,
-      T1SolarXLIIOld: T1SolarXLII,
-      T1SolarXLIIOldCoast: T1SolarXLIICoast
+      T1AI: T1ModRatioCoast,
+      T1ModRatio: T1ModRatioCoast,
+      T1OldModRatio: T1ModRatio,
+      T1OldModRatioCoast: T1ModRatioCoast
     };
     return toCallables(conditions[this.strat]);
   }
@@ -198,12 +198,12 @@ class t1Sim extends traditionalTheoryClass<theory> {
       this.pubConditions.push(() => this.maxRho >= pub);
     }
     // New pub cycle
-    if (["T1SolarXLII", "T1C34Coast", "T1C4Coast"].includes(this.strat))
+    if (["T1ModRatio", "T1C34Coast", "T1C4Coast"].includes(this.strat))
     {
       const c4dist = nextc4 - this.lastPubRho;
       let prevPoint = 0;
       let nextPoint = 0;
-      if (this.strat === "T1SolarXLII") {
+      if (this.strat === "T1ModRatio") {
         if (c4dist > 7.5) {
           prevPoint = nextc4 - 10 + l10(5.5);
           nextPoint = nextc4 - 6 + l10(1.5);
@@ -314,7 +314,7 @@ class t1Sim extends traditionalTheoryClass<theory> {
 }
 
 
-// === T1PACOV1_GENERATED_START (Iter 108 (Unified Single-Toolkit T^2 + Raw-Rho)) ===
+// === T1AI_GENERATED_START (Iter 108 (Unified Single-Toolkit T^2 + Raw-Rho)) ===
 const T1P_L10_2 = Math.log10(2);
 const T1P_L10_5 = Math.log10(5);
 const T1P_LOG10E = Math.LOG10E;
@@ -433,7 +433,7 @@ const T1P_CFG = {
   mfStage1Eps: 0,
   mfStage1TopK: 0,
 };
-interface T1PacovAct {
+interface T1AIAct {
   forceSolar?: boolean; base?: string; legacyQ1Mod?: boolean; legacyC3Step?: boolean;
   dQ1Rho?: number; dQ1Q2?: number; dQ1C4?: number;
   dQ2Rho?: number; dC3Rho?: number; dQ2C4?: number; dC3C4?: number;
@@ -454,14 +454,14 @@ interface T1PacovAct {
   dKRhoQ1C4Lo?: number; dKRhoQ1C4Hi?: number; dKRhoBetaLo?: number; dKRhoBetaHi?: number;
 }
 interface T1PT2Sheet {
-  baseAct: T1PacovAct;
+  baseAct: T1AIAct;
   extraKey?: string | null;
   wC3?: readonly number[];
   wQ1Q2?: readonly number[];
   wExtra?: readonly number[];
 }
-const T1P_MENU: readonly T1PacovAct[] = [{}];
-const T1P_E72_MENU: readonly (readonly T1PacovAct[])[] = [];
+const T1P_MENU: readonly T1AIAct[] = [{}];
+const T1P_E72_MENU: readonly (readonly T1AIAct[])[] = [];
 const T1P_T2_SHEETS: readonly T1PT2Sheet[] = [{"baseAct":{"dKRhoC3Lo1":-0.11646,"dKRhoC3Lo2":0.20331,"dKRhoC3Hi1":0.29026,"dKRhoC3Hi2":0.52512,"dKRhoDomLo":-0.05993,"dKRhoDomHi":-0.00835,"dKRhoQ1Q2Lo":-0.02354,"dKRhoQ1Q2Hi":0.02525,"dKRhoQ1C4Lo":0.06914,"dKRhoQ1C4Hi":-0.00199},"extraKey":"dAC3Gain","wC3":[0,0,0,0,0,0,0,0,0,0],"wQ1Q2":[0,0,0,0,0,0,0,0,0,0],"wExtra":[0,0,0,0,0,0,0,0,0,0]},{"baseAct":{"dC3Rho":-0.49013,"dQ1Rho":-0.0003,"dQ1Q2":0.00607,"dQ1C4":0.02121,"kC3Pub":-0.01131,"dAC3Gain":-0.02689,"dAC3Dom":0.03049,"kQ1Beta":-0.89665,"kC3Beta":0.73664,"aQ1RemC3":-0.12464,"aQ2RemC3":-0.04739,"dKRhoC3Lo1":-0.21032,"dKRhoC3Lo2":0.15274,"dKRhoC3Hi1":0.29644,"dKRhoC3Hi2":-0.0347,"dKRhoDomLo":0.08546,"dKRhoDomHi":0.00821,"dKRhoGainLo":-0.55,"dKRhoQ1Q2Lo":-0.00998,"dKRhoQ1Q2Hi":0.04936,"dKRhoQ1C4Lo":-0.0346,"dKRhoQ1C4Hi":0.01284,"dKRhoBetaLo":1.55},"extraKey":"kC3Pub","wC3":[0,0,0,0,0,0,0,0,0,0],"wQ1Q2":[0,0,0,0,0,0,0,0,0,0],"wExtra":[0,0,0,0,0,0,0,0,0,0]},{"baseAct":{"dC3Rho":-0.36845,"dQ1Rho":-0.05063,"dQ1Q2":-0.12177,"dQ1C4":0.00566,"kC3Pub":-0.02465,"dAC3Gain":1.70872,"dAC3Dom":-0.03006,"kQ1Beta":1.67185,"kC3Beta":-0.42248,"aQ1RemC3":-0.02822,"aQ2RemC3":-0.05055,"dKRhoC3Lo1":0.03556,"dKRhoC3Lo2":-0.17071,"dKRhoC3Hi1":-0.28388,"dKRhoC3Hi2":-0.07963,"dKRhoDomLo":0.04364,"dKRhoDomHi":-0.01194,"dKRhoGainLo":0.04235,"dKRhoGainHi":-0.14884,"dKRhoQ1Q2Lo":0.02588,"dKRhoQ1Q2Hi":-0.0018,"dKRhoQ1C4Lo":-0.10714,"dKRhoQ1C4Hi":-0.0722,"dKRhoBetaLo":0.13644,"dKRhoBetaHi":0.08001},"extraKey":"dAC3Gain","wC3":[0,0,0,0,0,0,0,0,0,0],"wQ1Q2":[0,0,0,0,0,0,0,0,0,0],"wExtra":[0,0,0,0,0,0,0,0,0,0]},{"baseAct":{"dQ1Q2":-0.15,"dKRhoC3Lo1":0.24166,"dKRhoC3Lo2":-0.22776,"dKRhoC3Hi1":-0.17065,"dKRhoC3Hi2":0.08543,"dKRhoDomLo":-0.02025,"dKRhoDomHi":-0.06034,"dKRhoGainLo":-0.07341,"dKRhoGainHi":0.13858,"dKRhoQ1Q2Lo":-0.01305,"dKRhoQ1Q2Hi":0.04617,"dKRhoQ1C4Lo":-0.16633,"dKRhoQ1C4Hi":0.05508,"dKRhoBetaLo":0.07918,"dKRhoBetaHi":-0.2748},"extraKey":"kC3Pub","wC3":[0,0,0,0,0,0,0,0,0,0],"wQ1Q2":[0,0,0,0,0,0,0,0,0,0],"wExtra":[0,0,0,0,0,0,0,0,0,0]},{"baseAct":{"dC3Rho":-0.25284,"dQ1Rho":-0.02169,"dQ1Q2":0.02331,"dQ1C4":0.06386,"kC3Pub":0.06287,"dAC3Gain":1.53566,"dAC3Dom":0.03957,"kQ1Beta":-0.82737,"kC3Beta":-1.80141,"aQ1RemC3":-0.35144,"aQ2RemC3":0.0166,"dKRhoC3Lo1":-0.16424,"dKRhoC3Lo2":0.08983,"dKRhoC3Hi1":-0.07912,"dKRhoC3Hi2":-0.11769,"dKRhoDomLo":-0.00258,"dKRhoDomHi":-0.07172,"dKRhoGainLo":-0.09067,"dKRhoGainHi":0.12194,"dKRhoQ1Q2Lo":0.09745,"dKRhoQ1Q2Hi":0.03272,"dKRhoQ1C4Lo":-0.01775,"dKRhoQ1C4Hi":-0.02485,"dKRhoBetaLo":-0.23267,"dKRhoBetaHi":0.47627},"extraKey":"dQ1C4","wC3":[0,0,0,0,0,0,0,0,0,0],"wQ1Q2":[0,0,0,0,0,0,0,0,0,0],"wExtra":[0,0,0,0,0,0,0,0,0,0]},{"baseAct":{"dC3Rho":0.05101,"dQ1Rho":0.01364,"dQ1Q2":-0.02706,"dQ1C4":0.02582,"kC3Pub":-0.43149,"dAC3Gain":0.06652,"dAC3Dom":0.02929,"kQ1Beta":-1.18678,"kC3Beta":-0.36668,"aQ1RemC3":-0.03006,"aQ2RemC3":-0.03853,"dKRhoC3Lo1":-0.09799,"dKRhoC3Lo2":0.10706,"dKRhoC3Hi1":0.00478,"dKRhoC3Hi2":0.04235,"dKRhoDomLo":0.01276,"dKRhoDomHi":-0.02972,"dKRhoGainLo":-0.51081,"dKRhoGainHi":-0.00007,"dKRhoQ1Q2Lo":0.05717,"dKRhoQ1Q2Hi":0.01227,"dKRhoQ1C4Lo":-0.02744,"dKRhoQ1C4Hi":-0.03608,"dKRhoBetaLo":1.79609,"dKRhoBetaHi":-0.12817},"extraKey":"kC3Pub","wC3":[0.0101,0.06549,-0.07416,0.02612,-0.07307,-0.09214,0.00205,-0.0234,-0.07571,0],"wQ1Q2":[-0.00392,0.0176,0.00055,-0.01396,-0.01545,-0.01659,0.00344,0.01165,-0.01344,0],"wExtra":[-0.03057,-0.01257,-0.02476,0.03652,0.01439,0.11916,-0.00278,0.08691,-0.01416,0]}];
 const T1P_T2_ROUTER_W: readonly (readonly number[])[] = [[0.220463,0.182755,0.235853,0.046073,0.318794,0.288512],[0.212211,-0.043639,0.043719,0.076589,0.170815,0.043522],[0.016322,0.150767,0.153679,-0.021625,0.107073,0.048719],[-0.008071,0.075627,0.038455,-0.008891,0.040905,0.196271],[-0.019442,-0.035131,-0.012427,0.048243,-0.00912,0.012001],[0.038242,-0.021532,-0.058883,0.030997,0.034761,-0.09291],[-0.012916,-0.002539,-0.005617,-0.009274,-0.039519,-0.030758],[0.588955,0.295648,-0.695985,0.945122,0.443963,-0.051426],[0.523157,0.562289,-0.926269,0.738436,0.0626,-0.312277],[-0.14255,0.011676,0.27583,-0.537321,-0.277306,0.044996],[-0.346933,-0.087841,0.456818,-0.550944,0.017506,-0.049821],[-0.047885,0.046155,0.172593,-0.176081,0.207732,-0.191231],[0.27971,0.00653,-0.366599,0.371711,-0.002436,-0.038721],[0.143692,0.067065,-0.021578,-0.031339,0.540142,-0.427949],[0.182265,0.599998,0.294989,-0.036412,0.428554,0.125932],[0.407238,0.488176,-0.42792,0.503266,-0.023157,0.14525],[0.163804,0.027959,-0.670942,0.41125,-0.121975,-0.266296],[0.494513,0.248191,0.112444,0.055968,0.791073,-0.275437],[0.347695,0.656464,0.493879,0.050206,0.490178,0.322564],[-0.333111,0.054826,0.365757,-0.547051,-0.160664,-0.094258],[-0.089149,-0.04968,0.276672,-0.361981,-0.114206,0.177975],[-0.410071,0.155139,0.215096,-0.071566,-0.798758,0.687286],[-0.322173,-0.741089,-0.268417,0.06813,-0.580793,-0.021805],[-0.025129,0.049215,0.045586,-0.01334,-0.027317,0.119684],[0.043388,-0.095344,-0.077569,0.039511,0.011284,0.043468],[0.029768,-0.011708,-0.011623,-0.002183,0.030717,0.027603],[0.003888,-0.022885,-0.018137,-0.004586,0.014395,0.035839],[-0.005116,0.001752,-0.020533,-0.015759,0.017234,-0.016097],[-0.001199,0.001996,0.008081,-0.004795,0.014021,-0.001927],[-0.003585,0.017553,0.019355,-0.00614,-0.000498,-0.015652],[-0.028671,0.0078,-0.007015,-0.016894,-0.043563,-0.002371],[0.017262,-0.019104,-0.036208,0.035039,0.037263,0.011345],[-0.002538,0.019099,-0.008358,-0.027242,0.01136,-0.07438],[-0.012855,0.019312,0.022612,-0.006647,-0.001255,0.000108],[-0.014922,-0.000891,0.003489,-0.002749,-0.00045,-0.019456],[0.009883,-0.01356,-0.019313,0.015176,-0.009741,-0.01042],[-0.026395,0.01057,0.004506,-0.012283,0.000273,-0.017439],[0.154003,-0.184829,-0.155885,0.162334,0.161277,-0.153758],[-0.013186,0.006929,-0.082691,-0.070661,0.074362,-0.113472],[0.046106,-0.041467,-0.044197,-0.00129,-0.00795,-0.039501],[-0.090997,0.07491,0.080733,-0.064875,-0.030208,-0.051975],[0.221972,-0.149591,-0.142085,0.098309,0.110053,-0.03851],[-0.054076,-0.053514,-0.019053,-0.009601,-0.033016,0.232296],[-0.093972,-0.012641,-0.016438,-0.039305,-0.059793,0.015539],[-0.021297,0.016171,0.026807,0.049565,0.032675,-0.058966],[0.006111,0.008085,-0.013856,0.018482,0.014022,0.021514],[0.010293,0.003959,0.008044,-0.014727,-0.005978,0.048785],[0.019585,-0.010398,-0.005724,0.007122,0.012204,0.021796],[0.021856,0.005088,-0.005205,0.012958,0.002929,0.005703]];
 const T1P_T2_ROUTER_MODES: readonly (readonly [number, number])[] = [
@@ -490,7 +490,7 @@ function t1pSheetBasis(rho: number): readonly number[] {
     v,
   ];
 }
-function t1pEvalSheetAct(k: number, rho: number): T1PacovAct {
+function t1pEvalSheetAct(k: number, rho: number): T1AIAct {
   const sh = T1P_T2_SHEETS[k];
   if (!sh) return {};
   const base = sh.baseAct ?? {};
@@ -513,7 +513,7 @@ function t1pEvalSheetAct(k: number, rho: number): T1PacovAct {
   if (ddQ12 < -0.10) ddQ12 = -0.10; else if (ddQ12 > 0.10) ddQ12 = 0.10;
   if (ddEx < -0.20) ddEx = -0.20; else if (ddEx > 0.20) ddEx = 0.20;
   if (ddC3 === 0 && ddQ12 === 0 && ddEx === 0) return base;
-  const out: T1PacovAct = { ...base };
+  const out: T1AIAct = { ...base };
   if (ddC3 !== 0) out.dC3Rho = (base.dC3Rho ?? 0) + ddC3;
   if (ddQ12 !== 0) out.dQ1Q2 = (base.dQ1Q2 ?? 0) + ddQ12;
   if (hasEx && ddEx !== 0) {
@@ -569,7 +569,7 @@ function t1pScoreSheets(rho: number): Float64Array {
   }
   return sc;
 }
-function t1pBestContRecAct(rho: number): T1PacovAct {
+function t1pBestContRecAct(rho: number): T1AIAct {
   const sc = t1pScoreSheets(rho);
   let bestK = -1, bestVal = 0.0;
   for (let k = 0; k < sc.length; k++) {
@@ -700,7 +700,7 @@ interface T1PSnapOpts {
   q2Snaps: Map<number, T1PState> | null;
   q1Snaps: Map<number, T1PState> | null;
 }
-function t1pCanonKey(act: T1PacovAct): string {
+function t1pCanonKey(act: T1AIAct): string {
   const keys = Object.keys(act).sort();
   if (keys.length === 0) return "{}";
   let s = "{";
@@ -726,7 +726,7 @@ function t1pMakeSnapOpts(pubTarget: number, winQ1: number, winQ2: number, winC3:
 function t1pRunLoop(
   s: T1PState, p: Float64Array, pubTarget: number, rhoCap: number,
   capQ1: number, capQ2: number, capC3: number, ddt: number,
-  act: T1PacovAct, stopAtRho: number, trackLast: boolean,
+  act: T1AIAct, stopAtRho: number, trackLast: boolean,
   snapOpts: T1PSnapOpts | null = null,
   boughtVars: varBuy[] | null = null,
   boughtVarsDelta = 5,
@@ -790,7 +790,7 @@ function t1pRunLoop(
         : (co0 + (rQ1C4Base + minRhoQ1C4Shift - sM10Q1C4 * msh0) < c4cCached);
     q1StaticOk = lv0 < capQ1 && okQ2_0 && okC4_0 && (!useQ1C3 || m2 === 0 || co0 + rQ1C3Base < co4);
   };
-  const applyActParams = (subAct: T1PacovAct, effLp: number, pEff: Float64Array) => {
+  const applyActParams = (subAct: T1AIAct, effLp: number, pEff: Float64Array) => {
     forceSolar = Boolean(subAct.forceSolar);
     solarBase = forceSolar || subAct.base === "solar";
     useLegacyQ1 = forceSolar ? true : (subAct.legacyQ1Mod !== undefined ? Boolean(subAct.legacyQ1Mod) : (solarBase ? true : T1P_CFG.legacyQ1Mod));
@@ -1187,7 +1187,7 @@ function t1pRunLoop(
   s.lastQ1 = lastQ1; s.lastQ2 = lastQ2; s.lastC3 = lastC3;
   return s;
 }
-function simulateT1Pacov(data: theoryData<theory>): simResult<theory> {
+function simulateT1AI(data: theoryData<theory>): simResult<theory> {
   const lp = converter.convertTo(data.input, "rho", data.sigma);
   const rhoCap = converter.convertTo(data.cap ?? { valueType: "tau", value: Infinity }, "rho", data.sigma);
   const r9 = getR9multiplier(data.sigma);
@@ -1216,7 +1216,7 @@ function simulateT1Pacov(data: theoryData<theory>): simResult<theory> {
     Math.abs(T1P_P0[17] - (2 + Math.log10(1.5))) < 1e-12 && Math.abs(T1P_P0[18] - (4 + Math.log10(5.5))) < 1e-12 && Math.abs(T1P_P0[19] - (6 + Math.log10(5.5))) < 1e-12 &&
     T1P_P1.every((x) => x === 0) && T1P_QHI.every((x) => x === 0) &&
     T1P_QLO.every((x, i) => i === 8 || x === 0);
-  const finalists: { idx: number; act: T1PacovAct; bin?: number }[] = [];
+  const finalists: { idx: number; act: T1AIAct; bin?: number }[] = [];
   if (T1P_CFG.anchorSolar) finalists.push({ idx: -1, act: { forceSolar: true } });
   let e72Bin = -1;
   const useContSheets = T1P_CFG.t2Mode === "cont_sheets" && T1P_T2_SHEETS.length > 0 && T1P_T2_ROUTER_W.length === 49;
@@ -1240,7 +1240,7 @@ function simulateT1Pacov(data: theoryData<theory>): simResult<theory> {
     const m0Empty = !T1P_MENU[0] || Object.keys(T1P_MENU[0]).length === 0;
     if (!(T1P_CFG.anchorSolar && m0Empty && isCoreSolar)) finalists.push({ idx: 0, act: T1P_MENU[0] ?? {} });
     if (T1P_CFG.mpcMode === "mf_3stage" && T1P_MENU.length > 1) {
-      const scored: { idx: number; act: T1PacovAct; tauH: number }[] = [];
+      const scored: { idx: number; act: T1AIAct; tauH: number }[] = [];
       for (let m = 1; m < T1P_MENU.length; m++) {
         const bm = t1pRunLoop(t1pMakeState(lp, tm, dt0), p, pubTarget + (T1P_MENU[m].dPub ?? 0), rhoCap, Infinity, Infinity, Infinity, ddtS0, T1P_MENU[m], Infinity, false);
         scored.push({ idx: m, act: T1P_MENU[m], tauH: bm.maxTauH });
@@ -1262,12 +1262,12 @@ function simulateT1Pacov(data: theoryData<theory>): simResult<theory> {
   }
 
   const seenKeys = new Set<string>();
-  const dedupFinalists: { idx: number; act: T1PacovAct; bin?: number }[] = [];
+  const dedupFinalists: { idx: number; act: T1AIAct; bin?: number }[] = [];
   for (const f of finalists) {
     const key = t1pCanonKey(f.act);
     if (!seenKeys.has(key)) { seenKeys.add(key); dedupFinalists.push(f); }
   }
-  const runTree = (f: { idx: number; act: T1PacovAct }, armPub: number, base: T1PState, baseSnaps: T1PSnapOpts) => {
+  const runTree = (f: { idx: number; act: T1AIAct }, armPub: number, base: T1PState, baseSnaps: T1PSnapOpts) => {
     let bTau = base.maxTauH, bRes = base, bQ1 = Infinity, bQ2 = Infinity, bC3 = Infinity;
     const lq1 = base.lastQ1, lq2 = base.lastQ2, lc3 = base.lastC3;
     const minC3 = Math.max(0, lc3 - T1P_CFG.capWinC3);
@@ -1324,12 +1324,12 @@ function simulateT1Pacov(data: theoryData<theory>): simResult<theory> {
   let winTau = -Infinity;
   let winRes: T1PState | null = null;
   let winIdx = 0, winQ1 = Infinity, winQ2 = Infinity, winC3 = Infinity;
-  let winAct: T1PacovAct = dedupFinalists[0].act;
+  let winAct: T1AIAct = dedupFinalists[0].act;
   let winArmPub = dedupFinalists[0].act.forceSolar ? t1pSolarPubTarget(lp) : (pubTarget + (dedupFinalists[0].act.dPub ?? 0));
   const s1Eps = T1P_CFG.mfStage1Eps;
   const s1TopK = T1P_CFG.mfStage1TopK;
   if (s1Eps > 0 || s1TopK > 0) {
-    const baseEntries: { f: { idx: number; act: T1PacovAct; bin?: number }; armPub: number; base: T1PState; baseSnaps: T1PSnapOpts }[] = [];
+    const baseEntries: { f: { idx: number; act: T1AIAct; bin?: number }; armPub: number; base: T1PState; baseSnaps: T1PSnapOpts }[] = [];
     let bestBaseTau = -Infinity;
     for (const f of dedupFinalists) {
       const armPub = f.act.forceSolar ? t1pSolarPubTarget(lp) : (pubTarget + (f.act.dPub ?? 0));
@@ -1389,10 +1389,10 @@ function simulateT1Pacov(data: theoryData<theory>): simResult<theory> {
     pubPointRho: res.pubRho,
     deltaTau: pubTau - startTau,
     pubMulti: 10 ** (pubTm - tm),
-    strat: "T1pacov1" + stratExtra,
+    strat: "T1AI" + stratExtra,
     tauH: res.maxTauH,
     time: res.pubT,
     boughtVars,
   };
 }
-// === T1PACOV1_GENERATED_END ===
+// === T1AI_GENERATED_END ===

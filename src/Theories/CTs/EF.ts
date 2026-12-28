@@ -31,14 +31,14 @@ async function ef(data: theoryData<theory>): Promise<simResult<theory>> {
     const { default: raw_pubtable } = await import("./helpers/EFpubtable_coded.json");
     pubtable = await ptDecodeFormat2(raw_pubtable);
   }
-  if (data.strat !== "EFPlay") {
+  if (data.strat !== "EFMod") {
     const sim = new efSim(data);
     const res = await sim.simulate();
     return res;
   }
   const initialSim = new efSim({
     ...data,
-    strat: "EFAI"
+    strat: "EFMod"
   });
   const initialRes = await initialSim.simulate();
   const sim = new efSim(data);
@@ -72,7 +72,7 @@ class efSim extends traditionalTheoryClass<theory> {
   getBuyingConditions() {
     const conditions: Record<stratType[theory], (boolean | conditionFunction)[]> = {
       EF: new Array(10).fill(true),
-      EFSnax: [
+      EFStopQ1BXCX: [
         true,
         () => this.curMult < 1,
         true,
@@ -96,7 +96,7 @@ class efSim extends traditionalTheoryClass<theory> {
         true,
         true,
       ],
-      EFAI: [
+      EFMod: [
         /*tdot*/ true,
         /*q1*/ () => this.variables[1].cost + l10(10 + (this.variables[1].level % 10)) < this.variables[2].cost,
         /*q2*/ true,
@@ -109,7 +109,7 @@ class efSim extends traditionalTheoryClass<theory> {
         /*a2*/ true,
         /*a3*/ true,
       ],
-      EFPlay: [
+      EFModStage: [
         true,
         () => this.variables[1].cost + l10(10 + (this.variables[1].level % 10)) < this.variables[2].cost,
         true,

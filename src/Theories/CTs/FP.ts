@@ -133,11 +133,11 @@ class fpSim extends traditionalTheoryClass<theory> {
 
     const conditions: Record<stratType[theory], (boolean | conditionFunction)[]> = {
       FP: idleStrat,
-      FPcoast: idleStrat,
-      FPd: activeStrat,
-      FPdMS: activeStrat,
-      FPmodBurstC1: activeBurstStrat,
-      FPmodBurstC1MS: activeBurstStrat
+      FPCoast: idleStrat,
+      FPMod: activeStrat,
+      FPMSMod: activeStrat,
+      FPModBurstC1: activeBurstStrat,
+      FPMSModBurstC1: activeBurstStrat
     };
     return toCallables(conditions[this.strat]);
   }

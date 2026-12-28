@@ -47,8 +47,8 @@ async function wsp(data: theoryData<theory>): Promise<simResult<theory>> {
     const lastQ1 = getLastLevel("q1", res1.boughtVars);
     let sim = new wspSim(data);
     sim.variables[0].setOriginalCap(lastQ1);
-    if(data.strat.includes("WSPd")) {
-      // For WSPd, it is always either skip 0, 1 or 2.
+    if(data.strat === "WSPMod") {
+      // For WSPMod, it is always either skip 0, 1 or 2.
       sim.variables[0].configureCap(2);
     }
     else {
@@ -105,15 +105,15 @@ class wspSim extends traditionalTheoryClass<theory> {
       WSP: [true, true, true, true, true],
       WSPStopC1: [true, true, true, () => this.lastPubRho < 450 || this.t < 15, true],
       WSPStopC1Coast: WSPStopC1CoastQ1,
-      WSPPTStopC1Coast: WSPStopC1CoastQ1,
-      WSPPostRecoveryStopC1Coast: [
+      WSPStopC1PTCoast: WSPStopC1CoastQ1,
+      WSPModRcvICoast: [
         () => this.maxRho <= this.lastPubRho ? WSPStopC1CoastQ1[0]() : WSPdStopC1CoastQ1[0](),
         true,
         true,
         () => this.maxRho <= this.lastPubRho ? WSPStopC1CoastQ1[3]() : WSPdStopC1CoastQ1[3](),
         true,
       ],
-      WSPdStopC1: [
+      WSPMod: [
         () =>
           this.variables[0].cost + l10(6 + (this.variables[0].level % 10)) <
           Math.min(this.variables[1].cost, this.variables[2].cost, this.milestones[1] > 0 ? this.variables[4].cost : Infinity),
@@ -124,8 +124,8 @@ class wspSim extends traditionalTheoryClass<theory> {
             Math.min(this.variables[1].cost, this.variables[2].cost, this.milestones[1] > 0 ? this.variables[4].cost : Infinity) || this.t < 15,
         true,
       ],
-      WSPdStopC1Coast: WSPdStopC1CoastQ1,
-      WSPdPTStopC1Coast: WSPdStopC1CoastQ1,
+      WSPModCoast: WSPdStopC1CoastQ1,
+      WSPModPTCoast: WSPdStopC1CoastQ1,
     };
     return toCallables(conditions[this.strat]);
   }
@@ -173,12 +173,12 @@ class wspSim extends traditionalTheoryClass<theory> {
     ];
     this.S = 0;
     this.updateS_flag = false;
-    if(this.strat == "WSPdPTStopC1Coast" || this.strat == "WSPPTStopC1Coast") {
+    if(this.strat == "WSPModPTCoast" || this.strat == "WSPStopC1PTCoast") {
       if (this.lastPubRho < 1499)
       {
         let pubSeek = (Math.round(this.lastPubRho * 10) / 10).toFixed(4);
         let table: Record<string, string> =
-            this.strat.includes("WSPd") ? activePubTable : passivePubTable;
+            this.strat.includes("WSPMod") ? activePubTable : passivePubTable;
         let nextRho = parseFloat(table[pubSeek]);
         this.doSimEndConditions = () => false;
         this.pubConditions.push(() => this.maxRho >= nextRho);

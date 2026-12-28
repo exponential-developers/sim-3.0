@@ -47,23 +47,23 @@ async function t4(data: theoryData<theory>): Promise<simResult<theory>> {
     const lastC5 = getLastLevel("c5", res1.boughtVars);
     const lastC6 = getLastLevel("c6", res1.boughtVars);
     const sim2 = new t4Sim(data);
-    if (data2.strat === "T4C56" || data2.strat === "T4C356dC12rcv" || data2.strat === "T4C456dC12rcvMS") {
+    if (data2.strat === "T4C56" || data2.strat === "T4NoC4dStopC12" || data2.strat === "T4MSNoC3dStopC12") {
       sim2.variables[4].setOriginalCap(lastC5);
       sim2.variables[4].configureCap(1);
 
       sim2.variables[5].setOriginalCap(lastC6);
       sim2.variables[5].configureCap(1);
     }
-    if (data2.strat === "T4C3d" || data2.strat === "T4C3" || data2.strat === "T4C356dC12rcv") {
+    if (data2.strat === "T4C3Mod" || data2.strat === "T4C3" || data2.strat === "T4NoC4dStopC12") {
       sim2.variables[2].setOriginalCap(lastC3);
       sim2.variables[2].configureCap(3);
     }
-    if (data2.strat === "T4C456dC12rcvMS") {
+    if (data2.strat === "T4MSNoC3dStopC12") {
       sim2.variables[3].setOriginalCap(lastC4);
       sim2.variables[3].configureCap(1);
     }
     sim2.variables[6].setOriginalCap(lastQ1);
-    if(data2.strat.includes("T4C3d")) {
+    if (data2.strat == "T4C3Mod" || data2.strat === "T4C3dStopC12") {
       sim2.variables[6].configureCap(3);
     }
     else {
@@ -80,7 +80,7 @@ class t4Sim extends traditionalTheoryClass<theory> {
   q: number;
 
   getBuyingConditions(): conditionFunction[] {
-    const c3d: (boolean | conditionFunction)[] = [
+    const c3Mod: (boolean | conditionFunction)[] = [
       false,
       false,
       true,
@@ -88,7 +88,7 @@ class t4Sim extends traditionalTheoryClass<theory> {
       () => this.variables[6].cost + l10(10 + this.variables[6].level % 10) <= Math.min(this.variables[7].cost, this.variables[2].cost),
       () => this.curMult < 1 || this.variables[7].cost + l10(3) <= this.variables[2].cost,
     ];
-    const c3dCoast: (boolean | conditionFunction)[] = [
+    const c3ModCoast: (boolean | conditionFunction)[] = [
       false,
       false,
       () => this.variables[2].shouldBuy,
@@ -97,13 +97,13 @@ class t4Sim extends traditionalTheoryClass<theory> {
       () => this.variables[7].shouldBuy && (this.curMult < 1 || this.variables[7].cost + l10(1.5) <= this.variables[2].cost),
     ];
 
-    const c12d: (boolean | conditionFunction)[] = [
+    const c12Mod: (boolean | conditionFunction)[] = [
       () => this.variables[0].cost + l10((1 - 1 / 2) / (1 - (10 + this.variables[0].level % 10) / (11 + this.variables[0].level % 10))) < this.variables[1].cost,
       true,
       ...new Array(6).fill(false)
     ];
 
-    const c356dC12rcv: conditionFunction[] = [
+    const noC4dStopC12: conditionFunction[] = [
       () => {
         if (this.maxRho >= this.lastPubRho) return false;
 
@@ -122,18 +122,18 @@ class t4Sim extends traditionalTheoryClass<theory> {
       () => this.variables[6].cost + l10((1 - 1 / 2) / (1 - (10 + this.variables[6].level % 10) / (11 + this.variables[6].level % 10))) < this.variables[7].cost,
       () => true
     ];
-    const c356dC12rcvCoast: conditionFunction[] = [
-      c356dC12rcv[0],
-      c356dC12rcv[1],
-      () => this.variables[2].shouldBuy && c356dC12rcv[2](),
-      c356dC12rcv[3],
-      () => this.variables[4].shouldBuy && c356dC12rcv[4](),
-      () => this.variables[5].shouldBuy && c356dC12rcv[5](),
-      () => this.variables[6].shouldBuy && c356dC12rcv[6](),
-      () => this.variables[7].shouldBuy && c356dC12rcv[7](),
+    const noC4dStopC12Coast: conditionFunction[] = [
+      noC4dStopC12[0],
+      noC4dStopC12[1],
+      () => this.variables[2].shouldBuy && noC4dStopC12[2](),
+      noC4dStopC12[3],
+      () => this.variables[4].shouldBuy && noC4dStopC12[4](),
+      () => this.variables[5].shouldBuy && noC4dStopC12[5](),
+      () => this.variables[6].shouldBuy && noC4dStopC12[6](),
+      () => this.variables[7].shouldBuy && noC4dStopC12[7](),
     ];
 
-    const c456dC12rcvMS: conditionFunction[] = [
+    const msNoC3dStopC12: conditionFunction[] = [
       () => this.variables[0].cost + 1 < Math.min(this.variables[1].cost, this.variables[3].cost, this.variables[4].cost) && this.maxRho < this.lastPubRho,
       () => this.maxRho < this.lastPubRho,
       () => false,
@@ -143,15 +143,15 @@ class t4Sim extends traditionalTheoryClass<theory> {
       () => this.variables[6].cost + 1 < this.variables[7].cost,
       () => true
     ];
-    const c456dC12rcvMSCoast: conditionFunction[] = [
-      c456dC12rcvMS[0],
-      c456dC12rcvMS[1],
-      c456dC12rcvMS[2],
-      () => this.variables[3].shouldBuy && c456dC12rcvMS[3](),
-      () => this.variables[4].shouldBuy && c456dC12rcvMS[4](),
-      () => this.variables[5].shouldBuy && c456dC12rcvMS[5](),
-      () => this.variables[6].shouldBuy && c456dC12rcvMS[6](),
-      () => this.variables[7].shouldBuy && c456dC12rcvMS[7](),
+    const msNoC3dStopC12Coast: conditionFunction[] = [
+      msNoC3dStopC12[0],
+      msNoC3dStopC12[1],
+      msNoC3dStopC12[2],
+      () => this.variables[3].shouldBuy && msNoC3dStopC12[3](),
+      () => this.variables[4].shouldBuy && msNoC3dStopC12[4](),
+      () => this.variables[5].shouldBuy && msNoC3dStopC12[5](),
+      () => this.variables[6].shouldBuy && msNoC3dStopC12[6](),
+      () => this.variables[7].shouldBuy && msNoC3dStopC12[7](),
     ];
 
     const c56: (boolean | conditionFunction)[] = [
@@ -178,8 +178,8 @@ class t4Sim extends traditionalTheoryClass<theory> {
     ];
 
     const conditions: Record<stratType[theory], (boolean | conditionFunction)[]> = {
-      T4C3d: c3d,
-      T4C3dCoast: c3dCoast,
+      T4C3Mod: c3Mod,
+      T4C3ModCoast: c3ModCoast,
       T4C3Coast: [
         false,
         false,
@@ -189,7 +189,7 @@ class t4Sim extends traditionalTheoryClass<theory> {
         () => this.variables[7].shouldBuy,
       ],
       T4C3: [false, false, true, ...new Array(3).fill(false), true, true],
-      T4C3dC12rcv: [
+      T4C3dStopC12: [
         () => this.variables[0].cost + l10((1 - 1 / 2) / (1 - (10 + this.variables[0].level % 10) / (11 + this.variables[0].level % 10))) < Math.min(this.variables[1].cost, this.variables[2].cost) && this.maxRho < this.lastPubRho,
         () => this.maxRho < this.lastPubRho,
         true,
@@ -197,11 +197,11 @@ class t4Sim extends traditionalTheoryClass<theory> {
         () => this.variables[6].cost + 1 < this.variables[7].cost,
         true
       ],
-      T4C356dC12rcv: c356dC12rcv,
-      T4C356dC12rcvCoast: c356dC12rcvCoast,
-      T4C456dC12rcvMS: c456dC12rcvMS,
-      T4C456dC12rcvMSCoast: c456dC12rcvMSCoast,
-      T4C123d: [
+      T4NoC4dStopC12: noC4dStopC12,
+      T4NoC4dStopC12Coast: noC4dStopC12Coast,
+      T4MSNoC3dStopC12: msNoC3dStopC12,
+      T4MSNoC3dStopC12Coast: msNoC3dStopC12Coast,
+      T4C123Mod: [
         () => this.variables[0].cost + l10((1 - 1 / 2) / (1 - (10 + this.variables[0].level % 10) / (11 + this.variables[0].level % 10))) < Math.min(this.variables[1].cost, this.variables[2].cost),
         true,
         true,
@@ -221,7 +221,7 @@ class t4Sim extends traditionalTheoryClass<theory> {
         true,
         true
       ],
-      T4C12d: c12d,
+      T4C12Mod: c12Mod,
       T4C12: [
         true,
         true,
@@ -236,7 +236,7 @@ class t4Sim extends traditionalTheoryClass<theory> {
         false,
         true,
         true],
-      T4C4d: [
+      T4C4Mod: [
         ...new Array(3).fill(false),
         true,
         false,
@@ -264,25 +264,25 @@ class t4Sim extends traditionalTheoryClass<theory> {
   }
   getMilestonePriority(): number[] {
     switch (this.strat) {
-      case "T4C3d": return [2];
+      case "T4C3Mod": return [2];
       case "T4C3Coast": return [2];
-      case "T4C3dCoast": return [2];
+      case "T4C3ModCoast": return [2];
       case "T4C3": return [2];
-      case "T4C3dC12rcv": return [1, 2];
-      case "T4C356dC12rcv": case "T4C356dC12rcvCoast": return [1, 2, 0];
-      case "T4C456dC12rcvMS": case "T4C456dC12rcvMSCoast": {
+      case "T4C3dStopC12": return [1, 2];
+      case "T4NoC4dStopC12": case "T4NoC4dStopC12Coast": return [1, 2, 0];
+      case "T4MSNoC3dStopC12": case "T4MSNoC3dStopC12Coast": {
         if (this.maxRho < this.lastPubRho) return [1, 2, 0]
         else if (this.t % 100 < 50) return [2, 0, 1]
         else return [0, 2, 1];
       }
-      case "T4C123": case "T4C123d": return [1, 2];
-      case "T4C12": case "T4C12d": return [1];
+      case "T4C123": case "T4C123Mod": return [1, 2];
+      case "T4C12": case "T4C12Mod": return [1];
       case "T4C56": case "T4C56Coast": return [0, 2];
       case "T4C4": {
         this.milestonesMax = [1, 0, 3];
         return [0, 2];
       }
-      case "T4C4d": {
+      case "T4C4Mod": {
         this.milestonesMax = [1, 0, 3];
         return [0, 2];
       }
@@ -332,13 +332,13 @@ class t4Sim extends traditionalTheoryClass<theory> {
           this.variables[7].prepareExtraForCap(getLastLevel("q2", this.boughtVars)) +
           this.variables[4].prepareExtraForCap(getLastLevel("c5", this.boughtVars)) +
           this.variables[5].prepareExtraForCap(getLastLevel("c6", this.boughtVars));
-    } else if (this.strat === "T4C356dC12rcvCoast") {
+    } else if (this.strat === "T4NoC4dStopC12Coast") {
       stratExtra = this.variables[6].prepareExtraForCap(getLastLevel("q1", this.boughtVars)) +
           this.variables[7].prepareExtraForCap(getLastLevel("q2", this.boughtVars)) +
           this.variables[2].prepareExtraForCap(getLastLevel("c3", this.boughtVars)) +
           this.variables[4].prepareExtraForCap(getLastLevel("c5", this.boughtVars)) +
           this.variables[5].prepareExtraForCap(getLastLevel("c6", this.boughtVars));
-    } else if (this.strat === "T4C456dC12rcvMSCoast") {
+    } else if (this.strat === "T4MSNoC3dStopC12Coast") {
       stratExtra = this.variables[6].prepareExtraForCap(getLastLevel("q1", this.boughtVars)) +
           this.variables[7].prepareExtraForCap(getLastLevel("q2", this.boughtVars)) +
           this.variables[3].prepareExtraForCap(getLastLevel("c4", this.boughtVars)) +

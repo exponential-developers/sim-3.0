@@ -41,7 +41,7 @@ async function t8(data: theoryData<theory>): Promise<simResult<theory>> {
     }
     else {
       let data2: theoryData<theory> = JSON.parse(JSON.stringify(data));
-      if (data2.strat !== "T8PlayCoast") data2.strat = data2.strat.replace("Coast", "") as stratType[theory];
+      if (data2.strat !== "T8ModCoast") data2.strat = data2.strat.replace("Coast", "") as stratType[theory];
       const sim1 = new t8Sim(data2, singleMSPoint);
       const res1 = await sim1.simulate();
       const lastC1 = getLastLevel("c1", res1.boughtVars);
@@ -59,12 +59,12 @@ async function t8(data: theoryData<theory>): Promise<simResult<theory>> {
     return res;
   }
 
-  if (data.strat === "T8pacov1") {
-    return await simT8Pacov1(data);
+  if (data.strat === "T8AI") {
+    return await simT8AI(data);
   }
   let result: simResult<theory> = defaultResult();
   // T8noC3dSingleMS
-  if (data.strat.includes("T8noC3dSingleMS")) {
+  if (data.strat.includes("T8NoC3dSingleMS")) {
     const singleMSVariant = Number(data.strat.slice(data.strat.indexOf("SingleMS")+8).slice(0, 1));
     const rho = converter.convertTo(data.input, "rho", data.sigma);
     // Only Swap points within e5 of recovery (except M2 before e57)
@@ -134,7 +134,7 @@ class t8Sim extends traditionalTheoryClass<theory> {
       true,
       false,
     ];
-    const snaxStrat = [
+    const mcStrat = [
       () => this.curMult < 1.6,
       true,
       () => this.curMult < 2.3,
@@ -158,21 +158,21 @@ class t8Sim extends traditionalTheoryClass<theory> {
       false
     ];
     const noC35dStrat = [() => this.variables[0].cost + 1 < Math.min(this.variables[1].cost, this.variables[3].cost), true, false, true, false];
-    const playCoastStrat = [
+    const modCoastStrat = [
       () => this.variables[0].shouldBuy && (this.variables[0].cost + l10(5 + 0.5 * (this.variables[0].level % 10)) < Math.min(this.variables[1].cost, this.variables[3].cost)),
       true,
       () => this.variables[2].shouldBuy && (this.variables[2].cost + l10(2.5) < Math.min(this.variables[1].cost, this.variables[3].cost)),
       true,
       () => this.variables[4].shouldBuy && (this.variables[4].cost + l10(4) < Math.min(this.variables[1].cost, this.variables[3].cost)),
     ];
-    const playSolarswapStrat = [
+    const modResetStrat = [
       () => this.variables[0].cost + l10(5 + 0.5 * (this.variables[0].level % 10)) < Math.min(this.variables[1].cost, this.variables[3].cost),
       true,
       () => this.variables[2].cost + l10(2.5) < Math.min(this.variables[1].cost, this.variables[3].cost),
       true,
       () => this.variables[4].cost + l10(2.5) < Math.min(this.variables[1].cost, this.variables[3].cost),
     ];
-    const playSolarswapCoastStrat = [
+    const modResetCoastStrat = [
       () => this.variables[0].shouldBuy && (this.variables[0].cost + l10(5 + 0.5 * (this.variables[0].level % 10)) < Math.min(this.variables[1].cost, this.variables[3].cost)),
       true,
       () => this.variables[2].shouldBuy && (this.variables[2].cost + l10(2.5) < Math.min(this.variables[1].cost, this.variables[3].cost)),
@@ -183,27 +183,27 @@ class t8Sim extends traditionalTheoryClass<theory> {
     const conditions: Record<stratType[theory], (boolean | conditionFunction)[]> = {
       T8: idleStrat,
       T8Coast: idleCoastStrat,
-      T8noC3: noC3Strat,
-      T8noC3Coast: noC3CoastStrat,
-      T8noC5: noC5Strat,
-      T8noC5Coast: noC5CoastStrat,
-      T8noC35: noC35Strat,
-      T8noC35Coast: noC35CoastStrat,
-      T8Snax: snaxStrat,
-      T8noC3d: noC3dStrat,
-      T8noC3dCoast: noC3dCoastStrat,
-      T8noC3dSingleMS0: noC3dStrat,
-      T8noC3dSingleMS2: noC3dStrat,
-      T8noC3dSingleMS0Coast: noC3dCoastStrat,
-      T8noC3dSingleMS2Coast: noC3dCoastStrat,
-      T8noC5d: noC5dStrat,
-      T8noC5dCoast: noC5dCoastStrat,
-      T8noC35d: noC35dStrat,
-      T8noC35dCoast: noC35dStrat,
-      T8PlayCoast: playCoastStrat,
-      T8PlaySolarswap: playSolarswapStrat,
-      T8PlaySolarswapCoast: playSolarswapCoastStrat,
-      T8pacov1: playSolarswapCoastStrat
+      T8NoC3: noC3Strat,
+      T8NoC3Coast: noC3CoastStrat,
+      T8NoC5: noC5Strat,
+      T8NoC5Coast: noC5CoastStrat,
+      T8NoC35: noC35Strat,
+      T8NoC35Coast: noC35CoastStrat,
+      T8MC: mcStrat,
+      T8NoC3d: noC3dStrat,
+      T8NoC3dCoast: noC3dCoastStrat,
+      T8NoC3dSingleMS0: noC3dStrat,
+      T8NoC3dSingleMS2: noC3dStrat,
+      T8NoC3dSingleMS0Coast: noC3dCoastStrat,
+      T8NoC3dSingleMS2Coast: noC3dCoastStrat,
+      T8NoC5d: noC5dStrat,
+      T8NoC5dCoast: noC5dCoastStrat,
+      T8NoC35d: noC35dStrat,
+      T8NoC35dCoast: noC35dStrat,
+      T8ModCoast: modCoastStrat,
+      T8ModReset: modResetStrat,
+      T8ModResetCoast: modResetCoastStrat,
+      T8AI: modResetCoastStrat
     };
     return toCallables(conditions[this.strat]);
   }
@@ -214,25 +214,25 @@ class t8Sim extends traditionalTheoryClass<theory> {
   getMilestonePriority(): number[] {
     const milestoneCount = Math.min(11, Math.floor(Math.max(this.lastPubRho, this.maxRho) / 20));
     switch (this.strat) {
-      case "T8noC3":
-      case "T8noC3Coast":
-      case "T8noC3dCoast":
-      case "T8noC3d": return Math.max(this.maxRho, this.lastPubRho) < 50 ? [0] : [3, 0, 2];
-      case "T8noC3dSingleMS0Coast":
-      case "T8noC3dSingleMS0": return this.maxRho < this.singleMSPoint ? [0, 3, 2] : [3, 0, 2];
-      case "T8noC3dSingleMS2Coast":
-      case "T8noC3dSingleMS2": return this.maxRho < this.singleMSPoint ? [2, 0, 3] : [3, 0, 2];
-      case "T8noC5":
-      case "T8noC5Coast":
-      case "T8noC5dCoast":
-      case "T8noC5d": return [0, 2, 1];
-      case "T8noC35":
-      case "T8noC35Coast":
-      case "T8noC35dCoast":
-      case "T8noC35d": return [2, 0];
-      case "T8PlayCoast": return milestoneCount < 4 ? [0, 3] : [2, 0, 3, 1];
-      case "T8PlaySolarswap":
-      case "T8PlaySolarswapCoast": return milestoneCount < 4 ? [0, 3] : [0, 2, 3, 1];
+      case "T8NoC3":
+      case "T8NoC3Coast":
+      case "T8NoC3dCoast":
+      case "T8NoC3d": return Math.max(this.maxRho, this.lastPubRho) < 50 ? [0] : [3, 0, 2];
+      case "T8NoC3dSingleMS0Coast":
+      case "T8NoC3dSingleMS0": return this.maxRho < this.singleMSPoint ? [0, 3, 2] : [3, 0, 2];
+      case "T8NoC3dSingleMS2Coast":
+      case "T8NoC3dSingleMS2": return this.maxRho < this.singleMSPoint ? [2, 0, 3] : [3, 0, 2];
+      case "T8NoC5":
+      case "T8NoC5Coast":
+      case "T8NoC5dCoast":
+      case "T8NoC5d": return [0, 2, 1];
+      case "T8NoC35":
+      case "T8NoC35Coast":
+      case "T8NoC35dCoast":
+      case "T8NoC35d": return [2, 0];
+      case "T8ModCoast": return milestoneCount < 4 ? [0, 3] : [2, 0, 3, 1];
+      case "T8ModReset":
+      case "T8ModResetCoast": return milestoneCount < 4 ? [0, 3] : [0, 2, 3, 1];
     }
 
     if (milestoneCount < 3) return [0];
@@ -334,10 +334,10 @@ class t8Sim extends traditionalTheoryClass<theory> {
     }
     if (this.strat.includes("Coast")) {
       stratExtra += this.variables[0].prepareExtraForCap(getLastLevel("c1", this.boughtVars));
-      if (!this.strat.includes("noC3") && !this.strat.includes("noC35")) {
+      if (!this.strat.includes("NoC3") && !this.strat.includes("NoC35")) {
         stratExtra += this.variables[2].prepareExtraForCap(getLastLevel("c3", this.boughtVars));
       }
-      if (!this.strat.includes("noC5") && !this.strat.includes("noC35")) {
+      if (!this.strat.includes("NoC5") && !this.strat.includes("NoC35")) {
         stratExtra += this.variables[4].prepareExtraForCap(getLastLevel("c5", this.boughtVars));
       }
     }
@@ -375,7 +375,7 @@ class t8Sim extends traditionalTheoryClass<theory> {
     this.dn();
 
     this.msTimer++;
-    if (this.msTimer === 335 && this.strat.includes("Solarswap")) {
+    if (this.msTimer === 335 && this.strat.includes("Reset")) {
       this.x = this.defaultStates[this.milestones[0]][0];
       this.y = this.defaultStates[this.milestones[0]][1];
       this.z = this.defaultStates[this.milestones[0]][2];
@@ -430,7 +430,7 @@ class t8Sim extends traditionalTheoryClass<theory> {
   }
 }
 
-// === T8PACOV1_GENERATED_START (Iter 27) ===
+// === T8AI_GENERATED_START (Iter 27) ===
 const T8P_L10_2 = Math.log10(2);
 const T8P_L10_3 = Math.log10(3);
 const T8P_L10_5 = Math.log10(5);
@@ -2003,7 +2003,7 @@ function t8pCanonKey(act: T8PAct): string {
   return "{" + keys.map((k) => JSON.stringify(k) + ":" + JSON.stringify((act as Record<string, unknown>)[k])).join(",") + "}";
 }
 
-async function simT8Pacov1(data: theoryData<theory>): Promise<simResult<theory>> {
+async function simT8AI(data: theoryData<theory>): Promise<simResult<theory>> {
   const lp = converter.convertTo(data.input, "rho", data.sigma);
   const capRho = data.cap ? converter.convertTo(data.cap, "rho", data.sigma) : Infinity;
   const dt0 = data.settings.dt;
@@ -2082,10 +2082,10 @@ async function simT8Pacov1(data: theoryData<theory>): Promise<simResult<theory>>
     pubPointRho: best.pubRho,
     deltaTau: pubTau - startTau,
     pubMulti: 10 ** (pubTotMult - tm),
-    strat: `T8pacov1 [${best.tag}] c1:${best.c1} c3:${best.c3} c4:${best.c4} c5:${best.c5}`,
+    strat: `T8AI [${best.tag}] c1:${best.c1} c3:${best.c3} c4:${best.c4} c5:${best.c5}`,
     tauH: best.tauH,
     time: best.time,
     boughtVars: [],
   };
 }
-// === T8PACOV1_GENERATED_END ===
+// === T8AI_GENERATED_END ===

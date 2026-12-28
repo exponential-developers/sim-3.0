@@ -312,9 +312,9 @@ class rzSim extends traditionalTheoryClass<theory> {
             RZdBH: activeStrat,
             RZdBHLong: activeStrat,
             RZdBHRewind: activeStrat,
-            RZSpiralswap: activeStrat,
-            RZdMS: activeStrat,
-            RZMS: semiPassiveStrat,
+            RZMSd: activeStrat,
+            RZdSingleMS: activeStrat,
+            RZSingleMS: semiPassiveStrat,
             // RZnoB: [true, true, false, true, true, false, false],
         };
         return toCallables(conditions[this.strat]);
@@ -335,11 +335,11 @@ class rzSim extends traditionalTheoryClass<theory> {
         const originPriority = [1, 0, 2, 3];
         const peripheryPriority = [1, 2, 0, 3];
 
-        if (this.strat === "RZSpiralswap" && stage >= 2 && stage <= 4)
+        if (this.strat === "RZMSd" && stage >= 2 && stage <= 4)
         {
             return this.zTerm > 1 ? peripheryPriority : originPriority;
         }
-        else if ((this.strat === "RZMS" || this.strat === "RZdMS") && stage >= 2 && stage <= 4)
+        else if ((this.strat === "RZSingleMS" || this.strat === "RZdSingleMS") && stage >= 2 && stage <= 4)
         {
             return this.lastW1 != Infinity ? originPriority : peripheryPriority;
         }
@@ -699,7 +699,7 @@ class rzSim extends traditionalTheoryClass<theory> {
         } else if (
             (
                 id == 3 
-                && this.strat.includes("MS") 
+                && this.strat.includes("SingleMS") 
                 && Math.max(this.maxRho, this.lastPubRho) >= 50 
                 && Math.max(this.maxRho, this.lastPubRho) < 400 
                 && this.maxRho >= this.lastPubRho - 7 

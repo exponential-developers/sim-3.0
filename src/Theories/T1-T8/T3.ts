@@ -173,7 +173,7 @@ class t3Sim extends traditionalTheoryClass<theory> {
 
   getBuyingConditions(): conditionFunction[] {
     const conditions: Record<stratType[theory], (boolean | conditionFunction)[]> = {
-      T3pacov1: [
+      T3AI: [
         () => {
           const p = this.hyperParams;
           const b1sh = p.sMod10B1 > 0 ? p.sMod10B1 * MOD10_SHIFT[this.variables[0].level % 10] : 0;
@@ -237,7 +237,7 @@ class t3Sim extends traditionalTheoryClass<theory> {
           return this.variables[11].cost + (this.hyperParams.dC33P1 + this.mpcDC33P1Off + G_C33_P1 * uGap) < this.variables[8].cost;
         },
       ],
-      T3Play2: [
+      T3dStage: [
         () => (this.lastPubRho - this.maxRho > 1 ? this.variables[0].cost + l10(8) < this.variables[9].cost : false),
         () => (this.curMult < 1.2 ? this.variables[1].cost + l10(5) < this.variables[10].cost : this.variables[1].cost + l10(8) < this.variables[4].cost) || this.curMult > 2.4,
         () => (this.curMult < 2.4 ? this.variables[2].cost + l10(8) < this.variables[8].cost : true),
@@ -251,24 +251,7 @@ class t3Sim extends traditionalTheoryClass<theory> {
         () => (this.curMult < 1.2 ? true : this.curMult < 2.4 ? this.variables[10].cost + l10(8) < this.variables[4].cost : false),
         () => (this.curMult < 1.2 ? this.variables[11].cost + l10(10) < this.variables[8].cost : false),
       ],
-      T3Play: [
-        () => (this.curMult < 2 ? this.variables[0].cost + l10(8) < this.variables[9].cost : false),
-        () => this.curMult < 2
-          ? this.variables[1].cost + l10(4) < Math.min(this.variables[4].cost, this.variables[10].cost)
-            && this.variables[1].cost + l10(2) < this.variables[7].cost
-          : true,
-        () => this.variables[2].cost + l10(8) < this.variables[8].cost && this.variables[2].cost + l10(2) < this.variables[11].cost,
-        false,
-        true,
-        false,
-        false,
-        () => (this.curMult < 2 ? this.variables[7].cost + l10(2) < Math.min(this.variables[4].cost, this.variables[10].cost) : true),
-        true,
-        () => this.curMult < 2,
-        true,
-        () => this.variables[11].cost + l10(4) < this.variables[8].cost,
-      ],
-      T3SnaxCoast: [
+      T3NoC11C13C21StopB1C3XCoast: [
         () => this.curMult < 1,
         () => this.variables[1].shouldBuy,
         () => this.variables[2].shouldBuy,
@@ -282,7 +265,7 @@ class t3Sim extends traditionalTheoryClass<theory> {
         () => this.curMult < 1,
         () => this.curMult < 1,
       ],
-      T3Snax: [
+      T3NoC11C13C21StopB1C3X: [
         () => this.curMult < 1,
         true,
         true,
@@ -296,7 +279,7 @@ class t3Sim extends traditionalTheoryClass<theory> {
         () => this.curMult < 1,
         () => this.curMult < 1,
       ],
-      T3SnaxdC12: [
+      T3NoC11C13C21StopB1C3XRcvA: [
         () => this.curMult < 1,
         true,
         true,
@@ -309,20 +292,6 @@ class t3Sim extends traditionalTheoryClass<theory> {
         () => this.curMult < 1,
         () => this.curMult < 1,
         () => this.curMult < 1,
-      ],
-      T3Snax2: [
-        () => (this.curMult < 1 ? this.variables[0].cost + 1 < this.rho.value : false),
-        () => this.variables[1].cost + l10(3) < this.rho2.value,
-        () => this.variables[2].cost + l10(5) < this.rho3.value,
-        false,
-        () => (this.curMult < 1 ? this.variables[4].cost + 2 < this.rho.value : true),
-        false,
-        false,
-        () => (this.curMult < 1 ? true : this.variables[7].cost + l10(8) < this.rho2.value),
-        true,
-        () => this.curMult < 1,
-        () => this.curMult < 1,
-        () => (this.curMult < 1 ? this.variables[11].cost + 1 < this.rho3.value : false),
       ],
       T3P2C23d: [
         false,
@@ -360,7 +329,7 @@ class t3Sim extends traditionalTheoryClass<theory> {
         () => this.variables[2].shouldBuy,
         false, true, false, false, true, true, false, true, true
       ],
-      T3noC11C13C21C33d: [
+      T3P2C23C31d: [
         () => this.variables[0].cost + l10(8) < this.variables[9].cost,
         () => this.variables[1].cost + l10(5) < Math.min(this.variables[4].cost, this.variables[7].cost, this.variables[10].cost),
         () => this.variables[2].cost + l10(8) < this.variables[8].cost,
@@ -374,8 +343,8 @@ class t3Sim extends traditionalTheoryClass<theory> {
         true,
         false,
       ],
-      T3noC11C13C21C33: [true, true, true, false, true, false, false, true, true, true, true, false],
-      T3noC13C33d: [
+      T3P2C23C31: [true, true, true, false, true, false, false, true, true, true, true, false],
+      T3NoC13C33d: [
         () => this.variables[0].cost + l10(10) < Math.min(this.variables[3].cost, this.variables[6].cost, this.variables[9].cost),
         () => this.variables[1].cost + l10(4) < Math.min(this.variables[4].cost, this.variables[7].cost, this.variables[10].cost),
         () => this.variables[2].cost + l10(10) < this.variables[8].cost,
@@ -389,8 +358,8 @@ class t3Sim extends traditionalTheoryClass<theory> {
         true,
         false,
       ],
-      T3noC13C33: [true, true, true, true, true, false, true, true, true, true, true, false],
-      T3noC11C13C33d: [
+      T3NoC13C33: [true, true, true, true, true, false, true, true, true, true, true, false],
+      T3NoC11C13C33d: [
         () => this.variables[0].cost + l10(10) < Math.min(this.variables[6].cost, this.variables[9].cost),
         () => this.variables[1].cost + l10(4) < Math.min(this.variables[4].cost, this.variables[7].cost, this.variables[10].cost),
         () => this.variables[2].cost + l10(10) < this.variables[8].cost,
@@ -404,7 +373,7 @@ class t3Sim extends traditionalTheoryClass<theory> {
         true,
         false,
       ],
-      T3noC11C13C33: [
+      T3NoC11C13C33: [
         true,
         true,
         true,
@@ -418,7 +387,7 @@ class t3Sim extends traditionalTheoryClass<theory> {
         true,
         false,
       ],
-      T3noC13C32C33d: [
+      T3NoC13C32C33d: [
         () => this.variables[0].cost + l10(8) < Math.min(this.variables[3].cost, this.variables[6].cost, this.variables[9].cost),
         () => this.variables[1].cost + l10(5) < Math.min(this.variables[4].cost, this.variables[7].cost),
         () => this.variables[2].cost + l10(8) < this.variables[8].cost,
@@ -432,7 +401,7 @@ class t3Sim extends traditionalTheoryClass<theory> {
         false,
         false,
       ],
-      T3noC13C32C33: [true, true, true, true, true, false, true, true, true, true, false, false],
+      T3NoC13C32C33: [true, true, true, true, true, false, true, true, true, true, false, false],
       T3C11C12C21d: [
         () => this.variables[0].cost + l10(7) < Math.min(this.variables[3].cost, this.variables[6].cost),
         () => this.variables[1].cost + l10(7) < this.variables[4].cost,
@@ -680,7 +649,7 @@ class t3Sim extends traditionalTheoryClass<theory> {
       if (!global.simulating) break;
       this.tick();
       this.updateSimStatus();
-      if (this.strat === "T3pacov1" && !this.mpcDone && this.curMult >= 0.25) {
+      if (this.strat === "T3AI" && !this.mpcDone && this.curMult >= 0.25) {
         this.mpcDone = true;
         const baseCm = this.hyperParams.cmP1;
         const ddtExact = this.ddt;
@@ -891,7 +860,7 @@ class t3Sim extends traditionalTheoryClass<theory> {
       stratExtra += this.variables[1].prepareExtraForCap(getLastLevel("b2", this.boughtVars)) +
           this.variables[2].prepareExtraForCap(getLastLevel("b3", this.boughtVars));
     }
-    if (this.strat === "T3pacov1" && this.mpcChosenCm !== null) {
+    if (this.strat === "T3AI" && this.mpcChosenCm !== null) {
       stratExtra += ` (cm=${this.mpcChosenCm.toFixed(2)}`;
       if (this.mpcRecIdx > 0) stratExtra += `, r${this.mpcRecIdx}`;
       if (this.mpcB2DumpC12 !== Infinity) stratExtra += `, d2@${this.mpcB2DumpC12}`;

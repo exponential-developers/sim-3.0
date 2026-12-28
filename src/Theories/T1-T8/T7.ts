@@ -22,8 +22,8 @@ const T7: TheoryInterface<theory> = {
 export default T7;
 
 async function t7(data: theoryData<theory>): Promise<simResult<theory>> {
-  if (data.strat === "T7pacov1") {
-    return await simulateT7pacov1(data);
+  if (data.strat === "T7AI") {
+    return await simulateT7AI(data);
   }
   let res;
   if(data.strat.includes("Coast")) {
@@ -60,17 +60,17 @@ class t7Sim extends traditionalTheoryClass<theory> {
       T7C12Coast: [q1CoastCond, true, true, false, false, false, false],
       T7C3: [true, false, false, true, false, false, false],
       T7C3Coast: [q1CoastCond, false, false, true, false, false, false],
-      T7noC12: [true, false, false, true, true, true, true],
-      T7noC12Coast: [q1CoastCond, false, false, true, true, true, true],
-      T7noC123: [true, false, false, false, true, true, true],
-      T7noC123Coast: [q1CoastCond, false, false, false, true, true, true],
-      T7noC1234: [true, false, false, false, false, true, true],
-      T7noC1234Coast: [q1CoastCond, false, false, false, false, true, true],
+      T7NoC12: [true, false, false, true, true, true, true],
+      T7NoC12Coast: [q1CoastCond, false, false, true, true, true, true],
+      T7C456: [true, false, false, false, true, true, true],
+      T7C456Coast: [q1CoastCond, false, false, false, true, true, true],
+      T7C56: [true, false, false, false, false, true, true],
+      T7C56Coast: [q1CoastCond, false, false, false, false, true, true],
       T7C12d: [() => this.variables[0].cost + 1 < this.variables[2].cost, () => this.variables[1].cost + l10(8) < this.variables[2].cost, true, false, false, false, false],
       T7C12dCoast: [() => q1CoastCond() && (this.variables[0].cost + 1 < this.variables[2].cost), () => this.variables[1].cost + l10(8) < this.variables[2].cost, true, false, false, false, false],
       T7C3d: [() => this.variables[0].cost + 1 < this.variables[3].cost, false, false, true, false, false, false],
       T7C3dCoast: [() => q1CoastCond() && (this.variables[0].cost + 1 < this.variables[3].cost), false, false, true, false, false, false],
-      T7PlaySpqcey: [
+      T7NoC12d: [
         () => this.variables[0].cost + l10(4) < this.variables[6].cost,
         () => this.variables[1].cost + l10(10 + this.variables[2].level) < this.variables[2].cost,
         () => this.variables[2].cost + l10(this.c2ratio) < this.variables[6].cost,
@@ -79,8 +79,8 @@ class t7Sim extends traditionalTheoryClass<theory> {
         () => this.variables[5].cost + l10(4) < this.variables[6].cost,
         true,
       ],
-      T7pacov1: [true, true, true, true, true, true, true],
-      T7PlaySpqceyCoast: [
+      T7AI: [true, true, true, true, true, true, true],
+      T7NoC12dCoast: [
         () => q1CoastCond() && (this.variables[0].cost + l10(4) < this.variables[6].cost),
         () => this.variables[1].cost + l10(10 + this.variables[2].level) < this.variables[2].cost,
         () => this.variables[2].cost + l10(this.c2ratio) < this.variables[6].cost,
@@ -108,12 +108,12 @@ class t7Sim extends traditionalTheoryClass<theory> {
       case "T7": case "T7Coast": return [1, 0, 2, 3, 4];
       case "T7C12": case "T7C12Coast": return [4];
       case "T7C3": case "T7C3Coast": return [1];
-      case "T7noC12": case "T7noC12Coast": return [1, 0, 2, 3];
-      case "T7noC123": case "T7noC123Coast": return [0, 2, 3];
-      case "T7noC1234": case "T7noC1234Coast": return [0, 2, 3];
+      case "T7NoC12": case "T7NoC12Coast": return [1, 0, 2, 3];
+      case "T7C456": case "T7C456Coast": return [0, 2, 3];
+      case "T7C56": case "T7C56Coast": return [0, 2, 3];
       case "T7C12d": case "T7C12dCoast": return [4];
       case "T7C3d": case "T7C3dCoast": return [1];
-      case "T7PlaySpqcey": case "T7PlaySpqceyCoast": case "T7pacov1": return [1, 0, 2, 3, 4];
+      case "T7NoC12d": case "T7NoC12dCoast": case "T7AI": return [1, 0, 2, 3, 4];
     }
   }
   constructor(data: theoryData<theory>) {
@@ -153,7 +153,7 @@ class t7Sim extends traditionalTheoryClass<theory> {
       this.pubTableCollector.collectData(this);
     }
     this.trimBoughtVars();
-    let stratExtra = this.strat.includes("T7PlaySpqcey") && this.c2ratio !== Infinity ? this.c2ratio.toString() : "";
+    let stratExtra = this.strat.includes("T7NoC12d") && this.c2ratio !== Infinity ? this.c2ratio.toString() : "";
     if(this.strat.includes("Coast")) {
       stratExtra += this.variables[0].prepareExtraForCap(getLastLevel("q1", this.boughtVars));
     }
@@ -201,7 +201,7 @@ class t7Sim extends traditionalTheoryClass<theory> {
   }
 }
 
-// === T7PACOV1_GENERATED_START (Iter 36) ===
+// === T7AI_GENERATED_START (Iter 36) ===
 interface T7PAct {
   dp?: number[];
   rawRhoSlope?: number[] | null;
@@ -1552,7 +1552,7 @@ function t7pRunArm(
   return best;
 }
 
-async function simulateT7pacov1(data: theoryData<theory>): Promise<simResult<theory>> {
+async function simulateT7AI(data: theoryData<theory>): Promise<simResult<theory>> {
   const lp = converter.convertTo(data.input, "rho", data.sigma);
   const capRho = data.cap ? converter.convertTo(data.cap, "rho", data.sigma) : Infinity;
   const dt0 = data.settings.dt;
@@ -1649,10 +1649,10 @@ async function simulateT7pacov1(data: theoryData<theory>): Promise<simResult<the
     pubPointRho: best.pubRho,
     deltaTau: pubTau - startTau,
     pubMulti: 10 ** (pubTm - tm),
-    strat: `T7pacov1 ${extraParts.join(" ")}`,
+    strat: `T7AI ${extraParts.join(" ")}`,
     tauH: best.tauH === -Infinity ? 0 : best.tauH,
     time: best.pubT,
     boughtVars,
   };
 }
-// === T7PACOV1_GENERATED_END ===
+// === T7AI_GENERATED_END ===

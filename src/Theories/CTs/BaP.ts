@@ -55,12 +55,9 @@ class bapSim extends traditionalTheoryClass<theory> {
 
     const conditions: Record<stratType[theory], (boolean | conditionFunction)[]> = {
       BaP: idlestrat,
-      BaPcoast: semiidlestrat,
-      BaPAI: [],
-      BaPAIMS: [],
-      BaPAIMS2: [],
-      BaPd: activestrat,
-      BaPdMS: activestrat,
+      BaPCoast: semiidlestrat,
+      BaPModBurstC1: [],
+      BaPMSModBurstC1: [],
     };
 
     return toCallables(conditions[this.strat]);
@@ -95,7 +92,7 @@ class bapSim extends traditionalTheoryClass<theory> {
     const apriority = [0, 1, 2, 3, 4];
     const qpriority = [0, 1, 3, 2, 4];
 
-    if (this.strat == "BaPdMS" || this.strat == "BaPAIMS")
+    if (this.strat.includes("MS"))
     {
       const tm300 = this.t % 300;
       if (tm300 < 100) return qpriority;

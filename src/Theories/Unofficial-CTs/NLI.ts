@@ -252,13 +252,13 @@ class NLIAlphaSim extends BaseNLISim {
 
         const conditions: Record<stratType[theory], (boolean | conditionFunction)[]> = {
             NLI: baseConditions,
-            NLInoA2RB2H: noB2,
-            NLInoB2H: noB2,
-            NLInoA2A3RB2: noA2B2,
-            NLInoA2A3B2: noA23B2,
-            NLInoA3B2: noA3B2,
-            NLInoA3: noA3,
-            NLInoA1HA2H: noA12
+            NLINoA2RB2H: noB2,
+            NLINoB2H: noB2,
+            NLINoA2A3RB2: noA2B2,
+            NLINoA2A3B2: noA23B2,
+            NLINoA3B2: noA3B2,
+            NLINoA3: noA3,
+            NLINoA1HA2H: noA12
         };
         return toCallables(conditions[this.strat]);
     }
@@ -541,13 +541,13 @@ class NLIRhoSim extends BaseNLISim {
 
         const conditions: Record<stratType[theory], (boolean | conditionFunction)[]> = {
             NLI: baseConditions,
-            NLInoA2RB2H: noA2,
-            NLInoB2H: baseConditions,
-            NLInoA2A3RB2: noA23B2,
-            NLInoA2A3B2: noA23B2,
-            NLInoA3B2: noA3B2,
-            NLInoA3: noA3,
-            NLInoA1HA2H: baseConditions
+            NLINoA2RB2H: noA2,
+            NLINoB2H: baseConditions,
+            NLINoA2A3RB2: noA23B2,
+            NLINoA2A3B2: noA23B2,
+            NLINoA3B2: noA3B2,
+            NLINoA3: noA3,
+            NLINoA1HA2H: baseConditions
         };
         return toCallables(conditions[this.strat]);
     }

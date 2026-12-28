@@ -31,7 +31,7 @@ async function sl(data: theoryData<theory>): Promise<simResult<theory>> {
     if(data2.strat == "SLCoast") {
       data2.strat = "SLStopA";
     }
-    else if(data.strat == "SLdCoast") {
+    else if(data.strat == "SLModCoast") {
       data2.strat = "SLStopAd";
     }
     const sim1 = new slSim(data2);
@@ -77,7 +77,7 @@ async function sl(data: theoryData<theory>): Promise<simResult<theory>> {
         sim2.variables[3].configureCap(0);
       }
     }
-    else if(data.strat == "SLdCoast") {
+    else if(data.strat == "SLModCoast") {
       if (rho <= 110) {
         sim2.variables[0].configureCap(4);
       } else if (rho <= 220) {
@@ -132,19 +132,19 @@ class slSim extends traditionalTheoryClass<theory> {
         () => this.curMult < 6 && this.variables[2].cost + l10(1 + this.variables[2].level % 4) < this.variables[3].cost,
         () => this.curMult < 6,
       ],
-      SLdCoast: [
+      SLModCoast: [
         () => this.variables[0].shouldBuy && this.variables[0].cost + l10(2 * (this.variables[0].level % 3) + 1) < this.variables[1].cost,
         () => this.variables[1].shouldBuy,
         () => this.variables[2].shouldBuy && this.variables[2].cost + l10(1 + this.variables[2].level % 4) < this.variables[3].cost,
         () => this.variables[3].shouldBuy,
       ],
-      SLMS: [
+      SLMSMC: [
         () => this.curMult < 4,
         () => this.curMult < 4,
         () => this.curMult < 7.5,
         () => this.curMult < 7.5
       ],
-      SLMSd: [
+      SLMSModMC: [
         () => this.curMult < 4 && this.variables[0].cost + l10(2 * (this.variables[0].level % 3) + 1) < this.variables[1].cost,
         () => this.curMult < 4,
         () => this.curMult < 7.5 && this.variables[2].cost + l10(1 + this.variables[2].level % 4) < this.variables[3].cost,

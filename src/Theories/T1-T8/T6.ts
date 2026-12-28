@@ -41,7 +41,7 @@ async function t6(data: theoryData<theory>): Promise<simResult<theory>> {
         const lastR1 = getLastLevel("r1", res1.boughtVars);
         const sim2 = new t6Sim(data);
         sim2.variables[0].setOriginalCap(lastQ1);
-        if (data.strat.includes("T6C5d") || data2.strat.includes("IdleRecovery") || data2.strat.includes("T6AI")) {
+        if (data.strat.includes("T6C5Mod") || data2.strat.includes("RcvI") || data2.strat.includes("T6NoC34Mod")) {
             sim2.variables[0].configureCap(4);
         } else {
             // This is the observed max for best idle strat.
@@ -84,8 +84,8 @@ class t6Sim extends traditionalTheoryClass<theory> {
                 false,
                 true
             ],
-            T6Snax: [true, true, true, true, () => this.stopC12[2], () => this.stopC12[2], false, false, true],
-            T6C125dStopC12: [
+            T6C125StopC12: [true, true, true, true, () => this.stopC12[2], () => this.stopC12[2], false, false, true],
+            T6C125ModStopC12: [
                 () => this.variables[0].cost + l10(7 + (this.variables[0].level % 10))
                     < Math.min(this.variables[1].cost, this.variables[3].cost, this.milestones[2] > 0 ? this.variables[8].cost : Infinity),
                 true,
@@ -98,7 +98,7 @@ class t6Sim extends traditionalTheoryClass<theory> {
                 false,
                 true,
             ],
-            T6C125dStopC12Coast: [
+            T6C125ModStopC12Coast: [
                 () => this.variables[0].shouldBuy && (this.variables[0].cost + l10(7 + (this.variables[0].level % 10))
                     < Math.min(this.variables[1].cost, this.variables[3].cost, this.milestones[2] > 0 ? this.variables[8].cost : Infinity)),
                 true,
@@ -111,7 +111,7 @@ class t6Sim extends traditionalTheoryClass<theory> {
                 false,
                 true
             ],
-            T6SnaxCoast: [
+            T6C125StopC12Coast: [
                 () => this.variables[0].shouldBuy,
                 true,
                 () => this.variables[2].shouldBuy,
@@ -122,7 +122,7 @@ class t6Sim extends traditionalTheoryClass<theory> {
                 false,
                 true
             ],
-            T6SnaxIdleRecovery: [
+            T6C125ModStopC12RcvI: [
                 () => {
                     if (this.maxRho <= this.lastPubRho - this.idleRecoveryStop) return true;
                     return this.variables[0].cost + l10(7 + (this.variables[0].level % 10))
@@ -141,7 +141,7 @@ class t6Sim extends traditionalTheoryClass<theory> {
                 false,
                 true,
             ],
-            T6SnaxIdleRecoveryCoast: [
+            T6C125ModStopC12RcvICoast: [
                 () => {
                     if (!this.variables[0].shouldBuy) return false;
                     if (this.maxRho <= this.lastPubRho - this.idleRecoveryStop) return true;
@@ -209,7 +209,7 @@ class t6Sim extends traditionalTheoryClass<theory> {
                 false,
                 false,
             ],
-            T6C5d: [
+            T6C5Mod: [
                 () => this.variables[0].cost + l10(7 + (this.variables[0].level % 10))
                     < Math.min(this.variables[1].cost, this.variables[3].cost, this.milestones[2] > 0 ? this.variables[8].cost : Infinity),
                 true,
@@ -222,7 +222,7 @@ class t6Sim extends traditionalTheoryClass<theory> {
                 false,
                 true,
             ],
-            T6C5dCoast: [
+            T6C5ModCoast: [
                 () => this.variables[0].shouldBuy && (this.variables[0].cost + l10(7 + (this.variables[0].level % 10))
                     < Math.min(this.variables[1].cost, this.variables[3].cost, this.milestones[2] > 0 ? this.variables[8].cost : Infinity)),
                 true,
@@ -235,7 +235,7 @@ class t6Sim extends traditionalTheoryClass<theory> {
                 false,
                 true,
             ],
-            T6C5dIdleRecovery: [
+            T6C5ModRcvI: [
                 () => {
                     if (this.maxRho <= this.lastPubRho - this.idleRecoveryStop) return true;
                     return this.variables[0].cost + l10(7 + (this.variables[0].level % 10))
@@ -254,7 +254,7 @@ class t6Sim extends traditionalTheoryClass<theory> {
                 false,
                 true,
             ],
-            T6C5dIdleRecoveryCoast: [
+            T6C5ModRcvICoast: [
                 () => {
                     if (!this.variables[0].shouldBuy) return false;
                     if (this.maxRho <= this.lastPubRho - this.idleRecoveryStop) return true;
@@ -275,8 +275,8 @@ class t6Sim extends traditionalTheoryClass<theory> {
                 false,
                 true,
             ],
-            T6AI: [],
-            T6AICoast: [],
+            T6NoC34Mod: [],
+            T6NoC34ModCoast: [],
         };
         return toCallables(conditions[this.strat]);
     }
@@ -313,17 +313,17 @@ class t6Sim extends traditionalTheoryClass<theory> {
                 return [0, 2];
             case "T6C5Coast":
                 return [0, 2];
-            case "T6Snax":
+            case "T6C125StopC12":
                 return [0, 3, 2];
-            case "T6SnaxCoast":
+            case "T6C125StopC12Coast":
                 return [0, 3, 2];
-            case "T6C125dStopC12":
+            case "T6C125ModStopC12":
                 return [0, 3, 2];
-            case "T6C125dStopC12Coast":
+            case "T6C125ModStopC12Coast":
                 return [0, 3, 2];
-            case "T6SnaxIdleRecovery":
+            case "T6C125ModStopC12RcvI":
                 return [0, 3, 2];
-            case "T6SnaxIdleRecoveryCoast":
+            case "T6C125ModStopC12RcvICoast":
                 return [0, 3, 2];
             case "T6C3d":
                 return [0];
@@ -333,17 +333,17 @@ class t6Sim extends traditionalTheoryClass<theory> {
                 return [0, 2, 3];
             case "T6C12d":
                 return [0, 3];
-            case "T6C5d":
+            case "T6C5Mod":
                 return [0, 2];
-            case "T6C5dCoast":
+            case "T6C5ModCoast":
                 return [0, 2];
-            case "T6AI":
+            case "T6NoC34Mod":
                 return [0, 3, 2];
-            case "T6AICoast":
+            case "T6NoC34ModCoast":
                 return [0, 3, 2];
-            case "T6C5dIdleRecovery":
+            case "T6C5ModRcvI":
                 return [0, 2];
-            case "T6C5dIdleRecoveryCoast":
+            case "T6C5ModRcvICoast":
                 return [0, 2];
         }
     }
@@ -363,7 +363,7 @@ class t6Sim extends traditionalTheoryClass<theory> {
         });
         this.q = -Infinity;
         this.r = 0;
-        this.idleRecoveryStop = this.strat.includes("IdleRecovery") ? parseInt(this.stratSpecificInputs.idleRcvStop ?? "0") : 0;
+        this.idleRecoveryStop = this.strat.includes("RcvI") ? parseInt(this.stratSpecificInputs.idleRcvStop ?? "0") : 0;
         this.milestoneUnlockSteps = 25;
         this.milestonesMax = [1, 1, 1, 3];
         this.variables = [
@@ -411,8 +411,8 @@ class t6Sim extends traditionalTheoryClass<theory> {
         }
         this.trimBoughtVars();
         let stratExtra = "";
-        if (this.strat.includes("IdleRecovery") && this.idleRecoveryStop > 0) stratExtra += "M" + this.idleRecoveryStop;
-        if (this.strat.includes("Snax") || this.strat.includes("StopC12")) stratExtra += " " + logToExp(this.stopC12[0], 1);
+        if (this.strat.includes("RcvI") && this.idleRecoveryStop > 0) stratExtra += " " + logToExp(this.lastPubRho - this.idleRecoveryStop);
+        if (this.strat.includes("StopC12")) stratExtra += " " + logToExp(this.stopC12[0], 1);
         if (this.strat.includes("Coast")) {
             stratExtra += this.variables[0].prepareExtraForCap(getLastLevel("q1", this.boughtVars)) +
                 this.variables[2].prepareExtraForCap(getLastLevel("r1", this.boughtVars));
@@ -463,7 +463,7 @@ class t6Sim extends traditionalTheoryClass<theory> {
     }
 
     buyVariables() {
-        if (this.strat !== "T6AI" && this.strat != "T6AICoast") super.buyVariables();
+        if (this.strat !== "T6NoC34Mod" && this.strat != "T6NoC34ModCoast") super.buyVariables();
         else super.buyVariablesWeight();
     }
 

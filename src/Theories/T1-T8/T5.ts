@@ -40,8 +40,8 @@ async function t5(data: theoryData<theory>): Promise<simResult<theory>> {
   }
   if(data.strat.includes("Coast")) {
     let data2: theoryData<theory> = JSON.parse(JSON.stringify(data));
-    if(data2.strat == "T5Idle2Coast") {
-      data2.strat = "T5IdleCoast";
+    if(data2.strat == "T5RcvA2Coast") {
+      data2.strat = "T5RcvACoast";
     }
     data2.strat = data2.strat.replace("Coast", "").replace("PT", "") as stratType[theory];
     const sim1 = new t5Sim(data2);
@@ -53,7 +53,7 @@ async function t5(data: theoryData<theory>): Promise<simResult<theory>> {
     let last_c2 = getLastLevel("c2", res1.boughtVars);
     sim2.variables[3].setOriginalCap(last_c2);
     sim2.variables[3].configureCap(1);
-    if(data.strat == "T5Idle2Coast") {
+    if(data.strat == "T5RcvA2Coast") {
       let last_c1 = getLastLevel("c1", res1.boughtVars) || sim1.variables[2].level;
       sim2.variables[2].setOriginalCap(last_c1);
       sim2.variables[2].configureCap(200);
@@ -81,28 +81,28 @@ class t5Sim extends traditionalTheoryClass<theory> {
   getBuyingConditions(): conditionFunction[] {
     const conditions: Record<stratType[theory], conditionFunction[]> = {
       T5: [trueFunc, trueFunc, trueFunc, trueFunc, trueFunc],
-      T5Idle: [
+      T5RcvA: [
         trueFunc,
         trueFunc,
         () => this.maxRho + (this.lastPubRho - 200) / 165 < this.lastPubRho,
         () => this.c2worth,
         trueFunc
       ],
-      T5IdleCoast: [
+      T5RcvACoast: [
         () => this.variables[0].shouldBuy,
         trueFunc,
         () => this.maxRho + (this.lastPubRho - 200) / 165 < this.lastPubRho,
         () => this.variables[3].shouldBuy && this.c2worth,
         trueFunc
       ],
-      T5Idle2Coast: [
+      T5RcvA2Coast: [
         () => this.variables[0].shouldBuy,
         trueFunc,
         () => this.variables[2].shouldBuy,
         () => this.variables[3].shouldBuy && this.c2worth,
         trueFunc
       ],
-      T5AI2: [
+      T5ManageQMod: [
         () => this.variables[0].cost + l10(3 + (this.variables[0].level % 10))
           <= Math.min(this.variables[1].cost, this.variables[3].cost, this.milestones[2] > 0 ? this.variables[4].cost : 1000),
         trueFunc,
@@ -110,7 +110,7 @@ class t5Sim extends traditionalTheoryClass<theory> {
         () => this.c2worth,
         trueFunc,
       ],
-      T5AI2Coast: [
+      T5ManageQModCoast: [
         () => this.variables[0].shouldBuy && (this.variables[0].cost + l10(3 + (this.variables[0].level % 10))
             <= Math.min(this.variables[1].cost, this.variables[3].cost, this.milestones[2] > 0 ? this.variables[4].cost : 1000)),
         trueFunc,
@@ -118,7 +118,7 @@ class t5Sim extends traditionalTheoryClass<theory> {
         () => this.variables[3].shouldBuy && this.c2worth,
         trueFunc,
       ],
-      T5AI2PT: [
+      T5ManageQModPT: [
         () => this.variables[0].cost + l10(3 + (this.variables[0].level % 10))
             <= Math.min(this.variables[1].cost, this.variables[3].cost, this.milestones[2] > 0 ? this.variables[4].cost : 1000),
         trueFunc,
@@ -126,7 +126,7 @@ class t5Sim extends traditionalTheoryClass<theory> {
         () => this.c2worth,
         trueFunc,
       ],
-      T5AI2PTCoast: [
+      T5ManageQModPTCoast: [
         () => this.variables[0].shouldBuy && (this.variables[0].cost + l10(3 + (this.variables[0].level % 10))
             <= Math.min(this.variables[1].cost, this.variables[3].cost, this.milestones[2] > 0 ? this.variables[4].cost : 1000)),
         trueFunc,
@@ -210,13 +210,13 @@ class t5Sim extends traditionalTheoryClass<theory> {
     }
     this.trimBoughtVars();
     let stratExtra = (
-        this.strat.includes("T5Idle") && !this.strat.includes("Idle2")
+        this.strat.includes("T5RcvA") && !this.strat.includes("RcvA2")
     ) ? " " + logToExp(this.variables[2].cost, 1) : "";
     if(this.strat.includes("Coast")) {
       stratExtra += this.variables[0].prepareExtraForCap(getLastLevel("q1", this.boughtVars))
       stratExtra += this.variables[3].prepareExtraForCap(getLastLevel("c2", this.boughtVars))
     }
-    if(this.strat.includes("Idle2")) {
+    if(this.strat.includes("RcvA2")) {
       let c1_last = getLastLevel("c1", this.boughtVars);
       if(c1_last === 0) {
         c1_last = this.variables[2].level;

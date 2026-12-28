@@ -85,8 +85,10 @@ class csr2Sim extends traditionalTheoryClass<theory> {
       CSR2PT: idlestrat,
       CSR2d: activeStrat,
       CSR2dPT: activeStrat,
-      CSR2XL: activeXLstrat,
-      CSR2XLPT: activeXLstrat
+      CSR2Mod: activeXLstrat,
+      CSR2ModPT: activeXLstrat,
+      CSR2MSMod: activeXLstrat,
+      CSR2MSModPT: activeXLstrat,
     };
     return toCallables(conditions[this.strat]);
   }
@@ -104,7 +106,7 @@ class csr2Sim extends traditionalTheoryClass<theory> {
     const c2priority = [1, 2, 0];
     const q1priority = [0, 1, 2];
 
-    if (this.lastPubRho < 500 && this.strat === "CSR2XL") {
+    if (this.lastPubRho < 500 && this.strat.includes("MS")) {
       let msCond = 0;
       if (this.lastPubRho > 45) msCond = 4;
       if (this.lastPubRho > 80) msCond = 8;
@@ -233,7 +235,7 @@ class csr2Sim extends traditionalTheoryClass<theory> {
     if (this.forcedPubRho != Infinity) {
       this.pubConditions.push(() => this.maxRho >= this.forcedPubRho);
     }
-    if (this.lastPubRho >= 10 && (data.recursionValue === null || data.recursionValue === undefined) && this.strat === "CSR2XL") {
+    if (this.lastPubRho >= 10 && (data.recursionValue === null || data.recursionValue === undefined) && this.strat === "CSR2Mod") {
       data.recursionValue = [Infinity, 0];
       const sim = new csr2Sim(data);
       await sim.simulate(data);
@@ -260,11 +262,11 @@ class csr2Sim extends traditionalTheoryClass<theory> {
       }
       this.pubTableCollector.collectData(this);
     }
-    if (this.recursionValue[1] === 1 || this.strat !== "CSR2XL")
+    if (this.recursionValue[1] === 1 || this.strat !== "CSR2Mod")
       this.trimBoughtVars();
 
     let stratExtra = " ";
-    if (this.strat === "CSR2XL") {
+    if (this.strat === "CSR2Mod") {
       let lastBuy = 0;
       for (let i = 0; i < this.variables.length; i++) {
         const costIncs = [5, 128, 16, 2 ** (Math.log2(256) * 3.346), 10 ** 5.65];
@@ -318,7 +320,7 @@ class csr2Sim extends traditionalTheoryClass<theory> {
     if (id > 2) this.updateError_flag = true;
   }
   onAnyVariablePurchased(): void {
-    if (this.strat === "CSR2XL") this.searchCoast(this.totMult + this.variables[1].value + this.q);
+    if (this.strat === "CSR2Mod") this.searchCoast(this.totMult + this.variables[1].value + this.q);
   }
 }
 

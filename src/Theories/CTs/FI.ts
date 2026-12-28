@@ -52,7 +52,7 @@ async function fi(data: theoryData<theory>): Promise<simResult<theory>> {
   if (data.strat.includes("PT") && rho < 1499) {
     let pubSeek = (Math.round(rho * 10) / 10).toFixed(4);
     let table: Record<string, string> =
-        data.strat.includes("FId") ? activePubTable : passivePubTable;
+        data.strat.includes("FIMod") ? activePubTable : passivePubTable;
     const nextRho = parseFloat(table[pubSeek]);
     if (nextRho == 1500) {
       ptContinuityRes = await fi({
@@ -121,22 +121,22 @@ class fiSim extends traditionalTheoryClass<theory> {
       FI: idleStrat,
       FICoast: idleCoastStrat,
       FIPTCoast: idleCoastStrat,
-      FId: activeStrat2,
-      FIdCoast: activeCoastStrat2,
-      FIPermaSwap: idleStrat,
-      FIPermaSwapCoast: idleCoastStrat,
-      FIPTPermaSwapCoast: idleCoastStrat,
-      FIdPermaSwap: activeStrat2,
-      FIdPermaSwapCoast: activeCoastStrat2,
+      FIMod: activeStrat2,
+      FIModCoast: activeCoastStrat2,
+      FISingleMS: idleStrat,
+      FISingleMSCoast: idleCoastStrat,
+      FISingleMSPTCoast: idleCoastStrat,
+      FIModSingleMS: activeStrat2,
+      FIModSingleMSCoast: activeCoastStrat2,
       FIMS: idleStrat,
       FIMSCoast: idleCoastStrat,
-      FIPTMSCoast: idleCoastStrat,
-      FIMSd: activeStrat2,
-      FIMSdCoast: activeCoastStrat2,
-      FIMSPermaSwap: idleStrat,
-      FIMSPermaSwapCoast: idleCoastStrat,
-      FIMSdPermaSwap: activeStrat2,
-      FIMSdPermaSwapCoast: activeCoastStrat2
+      FIMSPTCoast: idleCoastStrat,
+      FIMSMod: activeStrat2,
+      FIMSModCoast: activeCoastStrat2,
+      FIMSSingleMS: idleStrat,
+      FIMSSingleMSCoast: idleCoastStrat,
+      FIMSModSingleMS: activeStrat2,
+      FIMSModSingleMSCoast: activeCoastStrat2
     };
     return toCallables(conditions[this.strat]);
   }
@@ -156,7 +156,7 @@ class fiSim extends traditionalTheoryClass<theory> {
 
     let available_fx = binaryInsertionSearch([100, 450, 1050], rho);
     const avaliable_lambda = binaryInsertionSearch([350, 750], rho);
-    const use_fx_level3 = this.strat.includes("PermaSwap") ? this.maxRho >= 1076 : rho >= 1150;
+    const use_fx_level3 = this.strat.includes("SingleMS") ? this.maxRho >= 1076 : rho >= 1150;
     if (!use_fx_level3) available_fx = Math.min(available_fx, 2);
     this.milestonesMax = [1, 1, 3, 1, 1, available_fx, avaliable_lambda];
 
@@ -288,7 +288,7 @@ class fiSim extends traditionalTheoryClass<theory> {
       {
         let pubSeek = (Math.round(this.lastPubRho * 10) / 10).toFixed(4);
         let table: Record<string, string> =
-            this.strat.includes("FId") ? activePubTable : passivePubTable;
+            this.strat.includes("FIMod") ? activePubTable : passivePubTable;
         let nextRho = parseFloat(table[pubSeek]);
         this.doSimEndConditions = () => false;
         this.pubConditions.push(() => this.maxRho >= nextRho);
