@@ -239,7 +239,7 @@ class ilcSim extends traditionalTheoryClass<theory> {
 
   sufficientEBundleCost(): boolean {
     return this.eBundle.cost < this.rho.value
-        && this.eBundle.cost + l10((1 - (10 + (this.variables[0].level % 10)) / (11 + (this.variables[0].level % 10))) / (1 - 1 / (1.1 + 0.01 * this.milestones[1]))) / (1 + 0.01 * this.milestones[3]) < this.variables[0].cost
+        && this.eBundle.cost + l10((1 - (10 + (this.variables[0].level % 10)) / (11 + (this.variables[0].level % 10))) / (1 - 1 / (1.1 + 0.01 * this.milestones[1]))) < this.variables[0].cost
         && this.eBundle.cost + l10((1 - 1 / 2) / (1 - 1 / (1.1 + 0.01 * this.milestones[1]))) < this.variables[1].cost;
   }
   buyVariables(): void {
