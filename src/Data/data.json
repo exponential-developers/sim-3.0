@@ -992,16 +992,22 @@
           "stratFilterCondition": "false"
         },
         "ILCCoast": {
-          "stratFilterCondition": "tau >= 600"
+          "stratFilterCondition": "true"
         },
         "ILCdCoast": {
-          "stratFilterCondition": "tau >= 600"
+          "stratFilterCondition": "true"
         },
         "ILCPTCoast": {
-          "stratFilterCondition": "tau < 600"
+          "stratFilterCondition": "false"
         },
         "ILCdPTCoast": {
-          "stratFilterCondition": "(Active || Very-Active) && tau < 600"
+          "stratFilterCondition": "false"
+        },
+        "ILCModBurstE": {
+          "stratFilterCondition": "false"
+        },
+        "ILCModBurstECoast": {
+          "stratFilterCondition": "Active || Very-Active"
         }
       }
     },
