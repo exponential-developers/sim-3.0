@@ -31,7 +31,7 @@ async function csr2(data: theoryData<theory>): Promise<simResult<theory>> {
     const { default: raw_pubtable } = await import("./helpers/CSR2pubtable_coded.json");
     pubtable = await ptDecodeFormat2(raw_pubtable);
   }
-  if (data.strat === "CSR2Haxab" || data.strat === "CSR2HaxabPT") {
+  if (data.strat === "CSR2DoubleCoast" || data.strat === "CSR2DoubleCoastPT") {
     const activeCoastData: theoryData<theory> = { ...data, strat: "CSR2XLPT" };
     const activeCoastSim = new csr2Sim(activeCoastData);
     const activeCoastRes = await activeCoastSim.simulate(activeCoastData);
@@ -113,19 +113,19 @@ class csr2Sim extends traditionalTheoryClass<theory> {
         true,
       ];
     
-    const haxabFunc = (varIndex: number): boolean => {
+    const doubleCoastFunc = (varIndex: number): boolean => {
       if (this.variables[0].level >= this.haxabCoast[0] && this.variables[1].level >= this.haxabCoast[1] && this.variables[2].level >= this.haxabCoast[2] && this.variables[3].level >= this.haxabCoast[3] && this.variables[4].level >= this.haxabCoast[4]) {
         return this.variables[varIndex].level < this.haxabCoast[varIndex + 5];
       } else {
         return this.variables[varIndex].level < this.haxabCoast[varIndex];
       }
     };
-    const haxabStrat = [
-      () => haxabFunc(0),
-      () => haxabFunc(1),
-      () => haxabFunc(2),
-      () => haxabFunc(3),
-      () => haxabFunc(4),
+    const doubleCoastStrat = [
+      () => doubleCoastFunc(0),
+      () => doubleCoastFunc(1),
+      () => doubleCoastFunc(2),
+      () => doubleCoastFunc(3),
+      () => doubleCoastFunc(4),
     ];
 
     const conditions: Record<stratType[theory], (boolean | conditionFunction)[]> = {
@@ -135,8 +135,8 @@ class csr2Sim extends traditionalTheoryClass<theory> {
       CSR2dPT: activeStrat,
       CSR2XL: activeXLstrat,
       CSR2XLPT: activeXLstrat,
-      CSR2Haxab: haxabStrat,
-      CSR2HaxabPT: haxabStrat,
+      CSR2DoubleCoast: doubleCoastStrat,
+      CSR2DoubleCoastPT: doubleCoastStrat,
     };
     return toCallables(conditions[this.strat]);
   }

@@ -513,10 +513,10 @@
         "WSPPostRecoveryStopC1Coast": {
           "stratFilterCondition": "false"
         },
-        "WSPHaxabPassivePT": {
+        "WSPDoubleCoastPassivePT": {
           "stratFilterCondition": "Semi-Idle"
         },
-        "WSPHaxabActivePT": {
+        "WSPDoubleCoastActivePT": {
           "stratFilterCondition": "Semi-Idle"
         }
       }
@@ -587,10 +587,10 @@
         "CSR2XLPT": {
           "stratFilterCondition": "(Active || Very-Active) && rho >= 500 && rho < 1499"
         },
-        "CSR2Haxab": {
+        "CSR2DoubleCoast": {
           "stratFilterCondition": "false"
         },
-        "CSR2HaxabPT": {
+        "CSR2DoubleCoastPT": {
           "stratFilterCondition": "Semi-Idle"
         }
       }

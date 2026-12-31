@@ -37,7 +37,7 @@ async function wsp(data: theoryData<theory>): Promise<simResult<theory>> {
     passivePubTable = prepareTable(await ptDecodeFormat1(rawPassivePubTable), "000");
   }
   let res: simResult<theory>;
-  if (data.strat.includes("Haxab")) {
+  if (data.strat.includes("DoubleCoast")) {
     const activePT = activePubTable;
     const passivePT = passivePubTable;
 
@@ -134,19 +134,19 @@ class wspSim extends traditionalTheoryClass<theory> {
       true,
     ]);
     
-    const haxabFunc = (varIndex: number): boolean => {
+    const doubleCoastFunc = (varIndex: number): boolean => {
       if (this.variables[0].level >= this.haxabCoast[0] && this.variables[1].level >= this.haxabCoast[1] && this.variables[2].level >= this.haxabCoast[2] && (this.lastPubRho >= 450 || this.variables[3].level >= this.haxabCoast[3]) && this.variables[4].level >= this.haxabCoast[4]) {
         return this.variables[varIndex].level < this.haxabCoast[varIndex + 5];
       } else {
         return this.variables[varIndex].level < this.haxabCoast[varIndex];
       }
     };
-    const haxabStrat = [
-      () => haxabFunc(0),
-      () => haxabFunc(1),
-      () => haxabFunc(2),
-      () => this.lastPubRho < 450 ? haxabFunc(3) : this.t < 15,
-      () => haxabFunc(4),
+    const doubleCoastStrat = [
+      () => doubleCoastFunc(0),
+      () => doubleCoastFunc(1),
+      () => doubleCoastFunc(2),
+      () => this.lastPubRho < 450 ? doubleCoastFunc(3) : this.t < 15,
+      () => doubleCoastFunc(4),
     ];
 
     let conditions: Record<stratType[theory], (boolean | conditionFunction)[]> = {
@@ -174,8 +174,8 @@ class wspSim extends traditionalTheoryClass<theory> {
       ],
       WSPdStopC1Coast: WSPdStopC1CoastQ1,
       WSPdPTStopC1Coast: WSPdStopC1CoastQ1,
-      WSPHaxabPassivePT: haxabStrat,
-      WSPHaxabActivePT: haxabStrat,
+      WSPDoubleCoastPassivePT: doubleCoastStrat,
+      WSPDoubleCoastActivePT: doubleCoastStrat,
     };
     return toCallables(conditions[this.strat]);
   }
@@ -223,7 +223,7 @@ class wspSim extends traditionalTheoryClass<theory> {
     ];
     this.S = 0;
     this.updateS_flag = false;
-    if(this.strat == "WSPdPTStopC1Coast" || this.strat == "WSPPTStopC1Coast" || this.strat.includes("Haxab")) {
+    if(this.strat == "WSPdPTStopC1Coast" || this.strat == "WSPPTStopC1Coast" || this.strat.includes("DoubleCoast")) {
       if (this.lastPubRho < 1499)
       {
         let pubSeek = (Math.round(this.lastPubRho * 10) / 10).toFixed(4);
