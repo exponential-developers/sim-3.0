@@ -60,7 +60,7 @@ async function t8(data: theoryData<theory>): Promise<simResult<theory>> {
   }
 
   if (data.strat === "T8pacov1") {
-    return await simT8pacov1(data);
+    return await simT8Pacov1(data);
   }
   let result: simResult<theory> = defaultResult();
   // T8noC3dSingleMS
@@ -2003,7 +2003,7 @@ function t8pCanonKey(act: T8PAct): string {
   return "{" + keys.map((k) => JSON.stringify(k) + ":" + JSON.stringify((act as Record<string, unknown>)[k])).join(",") + "}";
 }
 
-async function simT8pacov1(data: theoryData<theory>): Promise<simResult<theory>> {
+async function simT8Pacov1(data: theoryData<theory>): Promise<simResult<theory>> {
   const lp = converter.convertTo(data.input, "rho", data.sigma);
   const capRho = data.cap ? converter.convertTo(data.cap, "rho", data.sigma) : Infinity;
   const dt0 = data.settings.dt;
