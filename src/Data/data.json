@@ -536,6 +536,12 @@
         },
         "WSPPostRecoveryStopC1Coast": {
           "stratFilterCondition": "false"
+        },
+        "WSPDoubleCoastPassivePT": {
+          "stratFilterCondition": "Semi-Idle"
+        },
+        "WSPDoubleCoastActivePT": {
+          "stratFilterCondition": "Semi-Idle"
         }
       }
     },
@@ -604,6 +610,12 @@
         },
         "CSR2XLPT": {
           "stratFilterCondition": "(Active || Very-Active) && rho >= 500 && rho < 1499"
+        },
+        "CSR2DoubleCoast": {
+          "stratFilterCondition": "false"
+        },
+        "CSR2DoubleCoastPT": {
+          "stratFilterCondition": "Semi-Idle"
         }
       }
     },

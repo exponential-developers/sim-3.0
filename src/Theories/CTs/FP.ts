@@ -137,7 +137,7 @@ class fpSim extends traditionalTheoryClass<theory> {
       FPd: activeStrat,
       FPdMS: activeStrat,
       FPmodBurstC1: activeBurstStrat,
-      FPmodBurstC1MS: activeBurstStrat
+      FPmodBurstC1MS: activeBurstStrat,
     };
     return toCallables(conditions[this.strat]);
   }
