@@ -59,8 +59,8 @@ async function t8(data: theoryData<theory>): Promise<simResult<theory>> {
     return res;
   }
 
-  if (data.strat === "T8AI") {
-    return await simT8AI(data);
+  if (data.strat === "T8pacov1") {
+    return await simT8pacov1(data);
   }
   let result: simResult<theory> = defaultResult();
   // T8noC3dSingleMS
@@ -203,7 +203,7 @@ class t8Sim extends traditionalTheoryClass<theory> {
       T8ModCoast: modCoastStrat,
       T8ModReset: modResetStrat,
       T8ModResetCoast: modResetCoastStrat,
-      T8AI: modResetCoastStrat
+      T8pacov1: modResetCoastStrat
     };
     return toCallables(conditions[this.strat]);
   }
@@ -430,7 +430,7 @@ class t8Sim extends traditionalTheoryClass<theory> {
   }
 }
 
-// === T8AI_GENERATED_START (Iter 27) ===
+// === T8PACOV1_GENERATED_START (Iter 27) ===
 const T8P_L10_2 = Math.log10(2);
 const T8P_L10_3 = Math.log10(3);
 const T8P_L10_5 = Math.log10(5);
@@ -2003,7 +2003,7 @@ function t8pCanonKey(act: T8PAct): string {
   return "{" + keys.map((k) => JSON.stringify(k) + ":" + JSON.stringify((act as Record<string, unknown>)[k])).join(",") + "}";
 }
 
-async function simT8AI(data: theoryData<theory>): Promise<simResult<theory>> {
+async function simT8pacov1(data: theoryData<theory>): Promise<simResult<theory>> {
   const lp = converter.convertTo(data.input, "rho", data.sigma);
   const capRho = data.cap ? converter.convertTo(data.cap, "rho", data.sigma) : Infinity;
   const dt0 = data.settings.dt;
@@ -2082,10 +2082,10 @@ async function simT8AI(data: theoryData<theory>): Promise<simResult<theory>> {
     pubPointRho: best.pubRho,
     deltaTau: pubTau - startTau,
     pubMulti: 10 ** (pubTotMult - tm),
-    strat: `T8AI [${best.tag}] c1:${best.c1} c3:${best.c3} c4:${best.c4} c5:${best.c5}`,
+    strat: `T8pacov1 [${best.tag}] c1:${best.c1} c3:${best.c3} c4:${best.c4} c5:${best.c5}`,
     tauH: best.tauH,
     time: best.time,
     boughtVars: [],
   };
 }
-// === T8AI_GENERATED_END ===
+// === T8PACOV1_GENERATED_END ===

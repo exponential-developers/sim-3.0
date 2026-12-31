@@ -173,7 +173,7 @@ class t3Sim extends traditionalTheoryClass<theory> {
 
   getBuyingConditions(): conditionFunction[] {
     const conditions: Record<stratType[theory], (boolean | conditionFunction)[]> = {
-      T3AI: [
+      T3pacov1: [
         () => {
           const p = this.hyperParams;
           const b1sh = p.sMod10B1 > 0 ? p.sMod10B1 * MOD10_SHIFT[this.variables[0].level % 10] : 0;
@@ -649,7 +649,7 @@ class t3Sim extends traditionalTheoryClass<theory> {
       if (!global.simulating) break;
       this.tick();
       this.updateSimStatus();
-      if (this.strat === "T3AI" && !this.mpcDone && this.curMult >= 0.25) {
+      if (this.strat === "T3pacov1" && !this.mpcDone && this.curMult >= 0.25) {
         this.mpcDone = true;
         const baseCm = this.hyperParams.cmP1;
         const ddtExact = this.ddt;
@@ -860,7 +860,7 @@ class t3Sim extends traditionalTheoryClass<theory> {
       stratExtra += this.variables[1].prepareExtraForCap(getLastLevel("b2", this.boughtVars)) +
           this.variables[2].prepareExtraForCap(getLastLevel("b3", this.boughtVars));
     }
-    if (this.strat === "T3AI" && this.mpcChosenCm !== null) {
+    if (this.strat === "T3pacov1" && this.mpcChosenCm !== null) {
       stratExtra += ` (cm=${this.mpcChosenCm.toFixed(2)}`;
       if (this.mpcRecIdx > 0) stratExtra += `, r${this.mpcRecIdx}`;
       if (this.mpcB2DumpC12 !== Infinity) stratExtra += `, d2@${this.mpcB2DumpC12}`;

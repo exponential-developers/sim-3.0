@@ -30,7 +30,7 @@
         "T1RatioCoast": {
           "stratFilterCondition": "(Very-Active && rho < 250) || Active"
         },
-        "T1AI": {
+        "T1pacov1": {
           "stratFilterCondition": "Expert && rho >= 150",
           "forcedCondition": "rho >= 150"
         },
@@ -78,7 +78,7 @@
     },
     "T3": {
       "strats": {
-        "T3AI": {
+        "T3pacov1": {
           "stratFilterCondition": "Expert && rho >= 300",
           "forcedCondition": "rho >= 125"
         },
@@ -421,7 +421,7 @@
           "stratFilterCondition": "(Active || Very-Active) && rho >= 100",
           "forcedCondition": "rho >= 100"
         },
-        "T7AI": {
+        "T7pacov1": {
           "stratFilterCondition": "Expert && rho >= 175",
           "forcedCondition": "rho >= 175"
         }
@@ -495,7 +495,7 @@
         "T8ModResetCoast": {
           "stratFilterCondition": "Very-Active && ((rho >= 40 && rho < 52) || (rho >= 155))"
         },
-        "T8AI": {
+        "T8pacov1": {
           "stratFilterCondition": "Expert && rho >= 155",
           "forcedCondition": "rho >= 155"
         }

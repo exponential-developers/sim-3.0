@@ -22,8 +22,8 @@ const T7: TheoryInterface<theory> = {
 export default T7;
 
 async function t7(data: theoryData<theory>): Promise<simResult<theory>> {
-  if (data.strat === "T7AI") {
-    return await simulateT7AI(data);
+  if (data.strat === "T7pacov1") {
+    return await simulateT7pacov1(data);
   }
   let res;
   if(data.strat.includes("Coast")) {
@@ -79,7 +79,7 @@ class t7Sim extends traditionalTheoryClass<theory> {
         () => this.variables[5].cost + l10(4) < this.variables[6].cost,
         true,
       ],
-      T7AI: [true, true, true, true, true, true, true],
+      T7pacov1: [true, true, true, true, true, true, true],
       T7NoC12dCoast: [
         () => q1CoastCond() && (this.variables[0].cost + l10(4) < this.variables[6].cost),
         () => this.variables[1].cost + l10(10 + this.variables[2].level) < this.variables[2].cost,
@@ -113,7 +113,7 @@ class t7Sim extends traditionalTheoryClass<theory> {
       case "T7C56": case "T7C56Coast": return [0, 2, 3];
       case "T7C12d": case "T7C12dCoast": return [4];
       case "T7C3d": case "T7C3dCoast": return [1];
-      case "T7NoC12d": case "T7NoC12dCoast": case "T7AI": return [1, 0, 2, 3, 4];
+      case "T7NoC12d": case "T7NoC12dCoast": case "T7pacov1": return [1, 0, 2, 3, 4];
     }
   }
   constructor(data: theoryData<theory>) {
@@ -201,7 +201,7 @@ class t7Sim extends traditionalTheoryClass<theory> {
   }
 }
 
-// === T7AI_GENERATED_START (Iter 36) ===
+// === T7PACOV1_GENERATED_START (Iter 36) ===
 interface T7PAct {
   dp?: number[];
   rawRhoSlope?: number[] | null;
@@ -1552,7 +1552,7 @@ function t7pRunArm(
   return best;
 }
 
-async function simulateT7AI(data: theoryData<theory>): Promise<simResult<theory>> {
+async function simulateT7pacov1(data: theoryData<theory>): Promise<simResult<theory>> {
   const lp = converter.convertTo(data.input, "rho", data.sigma);
   const capRho = data.cap ? converter.convertTo(data.cap, "rho", data.sigma) : Infinity;
   const dt0 = data.settings.dt;
@@ -1649,10 +1649,10 @@ async function simulateT7AI(data: theoryData<theory>): Promise<simResult<theory>
     pubPointRho: best.pubRho,
     deltaTau: pubTau - startTau,
     pubMulti: 10 ** (pubTm - tm),
-    strat: `T7AI ${extraParts.join(" ")}`,
+    strat: `T7pacov1 ${extraParts.join(" ")}`,
     tauH: best.tauH === -Infinity ? 0 : best.tauH,
     time: best.pubT,
     boughtVars,
   };
 }
-// === T7AI_GENERATED_END ===
+// === T7PACOV1_GENERATED_END ===
